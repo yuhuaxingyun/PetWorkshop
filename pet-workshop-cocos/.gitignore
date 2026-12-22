@@ -16,4 +16,7 @@ cocos-client/profiles/
 cocos-client/build/
 
 artifacts/*.ipa
+artifacts/*.apk
+artifacts/*.aab
+artifacts/*.app.zip
 *.mobileprovision

@@ -13,4 +13,7 @@ mobile/Resources/
 mobile/*.xcodeproj/
 
 artifacts/*.ipa
+artifacts/*.apk
+artifacts/*.aab
+artifacts/*.app.zip
 *.mobileprovision
