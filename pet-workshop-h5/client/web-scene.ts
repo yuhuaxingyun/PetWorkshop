@@ -505,8 +505,17 @@
       const height = world.preview
         ? zoom / 2
         : (Math.max(6.7, radius / aspect) * zoom) / 13.5;
+      const orthoNear = !inside && !world.preview ? -55 : 0.1;
+      const orthoFar = !inside && !world.preview ? 120 : 70;
       vp = M.mul(
-        M.ortho(-height * aspect, height * aspect, -height, height, 0.1, 70),
+        M.ortho(
+          -height * aspect,
+          height * aspect,
+          -height,
+          height,
+          orthoNear,
+          orthoFar,
+        ),
         view,
       );
       const dusk = effectivePlaced().includes('light_dusk');

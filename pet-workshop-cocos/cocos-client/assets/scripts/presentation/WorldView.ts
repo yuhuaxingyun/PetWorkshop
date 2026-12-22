@@ -285,14 +285,17 @@ export class WorldView {
     const z =
       (pet ? this.runtime.brain.z : house ? -2.6 : 0) +
       offset * Math.cos(yaw) * Math.sin(elevation);
+    const yardRoam = !pet && !house && this.zone === 'yard';
+    const distance = yardRoam ? 60 : 19;
     this.eye.set(
-      x + Math.sin(yaw) * Math.cos(elevation) * 19,
-      y + Math.sin(elevation) * 19,
-      z + Math.cos(yaw) * Math.cos(elevation) * 19,
+      x + Math.sin(yaw) * Math.cos(elevation) * distance,
+      y + Math.sin(elevation) * distance,
+      z + Math.cos(yaw) * Math.cos(elevation) * distance,
     );
     this.camera.node.setPosition(this.eye);
     this.camera.node.lookAt(new Vec3(x, y, z));
     this.camera.near = pet ? 17.65 : house ? 16 : 0.1;
+    this.camera.far = yardRoam ? 180 : 100;
     this.camera.orthoHeight = halfHeight;
   }
   tap(x: number, y: number): string | null {

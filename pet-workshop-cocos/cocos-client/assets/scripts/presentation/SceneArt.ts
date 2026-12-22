@@ -85,7 +85,7 @@ export function dressCourtyard(
     'box',
     sage ? '828d72' : '7e8d53',
     [0, -0.119, 0],
-    [110, 0.22, 110],
+    [180, 0.22, 180],
     undefined,
     'grass',
   );
