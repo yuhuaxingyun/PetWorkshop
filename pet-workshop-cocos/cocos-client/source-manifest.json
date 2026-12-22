@@ -1,0 +1,13 @@
+{
+  "note": "Inputs for server rules and catalog only.",
+  "source": [
+    {
+      "file": "shared/rules.js",
+      "sha256": "ddc2f7251cce4a612fe0ed416d88b6ccad82a57c6f53f443c1804445f74cb8f5"
+    },
+    {
+      "file": "server/catalog.json",
+      "sha256": "f10bb0369dcd61930a7f9edb4f9f027a93a401bc6e72ec6b1ee0534d4d44d3c2"
+    }
+  ]
+}

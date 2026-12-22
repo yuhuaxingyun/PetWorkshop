@@ -1,0 +1,246 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="1200"
+  height="880"
+  viewBox="0 0 1200 880"
+>
+  <defs>
+    <symbol id="cat" viewBox="0 0 160 185">
+      <path
+        d="M125 142q40 1 24-30"
+        fill="none"
+        stroke="#dcaa6b"
+        stroke-width="17"
+        stroke-linecap="round"
+      />
+      <ellipse cx="80" cy="176" rx="55" ry="7" fill="#8f875e" opacity=".13" />
+      <path
+        d="M44 105q-11 24-7 52 4 22 19 14l6-7h34l7 7q20 7 20-14l-7-52Z"
+        fill="#e5b77c"
+        stroke="#b18c5b"
+        stroke-width="2"
+      />
+      <path d="m49 113 13 13h37l13-13-4 45H50Z" fill="#7e9677" />
+      <path
+        d="M68 126v24h26v-24"
+        stroke="#a9b99b"
+        stroke-width="2"
+        fill="none"
+      />
+      <path d="m50 96 12 29m47-29-11 29" stroke="#f7f2de" stroke-width="8" />
+      <path
+        d="m33 52-2-37q0-10 10-4l28 19m27-2 28-20q10-7 10 6l-3 42"
+        fill="#e7bb83"
+        stroke="#b18c5b"
+        stroke-width="2"
+      />
+      <path d="m40 21 3 30 19-13m39 0 24-18-2 30" fill="#d6977b" />
+      <path
+        d="M26 65q-1-40 54-40 53 0 54 40v19q-1 33-53 34-53-1-55-34Z"
+        fill="#edc58e"
+        stroke="#b18c5b"
+        stroke-width="2"
+      />
+      <path
+        d="m65 27 3 14m12-16v16m13-14-2 14"
+        stroke="#ce9b60"
+        stroke-width="5"
+        stroke-linecap="round"
+      />
+      <ellipse cx="48" cy="86" rx="12" ry="7" fill="#e8a288" opacity=".7" />
+      <ellipse cx="114" cy="86" rx="12" ry="7" fill="#e8a288" opacity=".7" />
+      <path
+        d="M52 69q6-8 12 0m33 0q6-8 12 0"
+        fill="none"
+        stroke="#655444"
+        stroke-width="3"
+        stroke-linecap="round"
+      />
+      <path d="m76 80 9 0-4 5Z" fill="#a66f59" />
+      <path
+        d="M81 86q-1 9-9 5m9-5q1 9 9 5"
+        fill="none"
+        stroke="#8c6753"
+        stroke-width="2"
+        stroke-linecap="round"
+      />
+      <path
+        d="M27 79 10 76m17 11-16 3m123-11 16-3m-16 11 16 3"
+        stroke="#b18b60"
+        stroke-width="2"
+        stroke-linecap="round"
+      />
+      <ellipse
+        cx="41"
+        cy="129"
+        rx="11"
+        ry="16"
+        fill="#edc58e"
+        transform="rotate(20 41 129)"
+      />
+      <ellipse
+        cx="118"
+        cy="129"
+        rx="11"
+        ry="16"
+        fill="#edc58e"
+        transform="rotate(-20 118 129)"
+      />
+      <path
+        d="M56 28q-4-13 9-16 3-16 18-11 14-6 19 9 16 3 9 18Z"
+        fill="#fffbee"
+        stroke="#d7c9aa"
+        stroke-width="2"
+      />
+      <path
+        d="M60 27h46v9H60Z"
+        fill="#fffbee"
+        stroke="#d7c9aa"
+        stroke-width="2"
+      />
+    </symbol>
+  </defs>
+  <rect width="1200" height="880" fill="#edf0e6" />
+  <g font-family="-apple-system,PingFang SC,Microsoft YaHei,sans-serif">
+    <text x="45" y="58" font-size="29" fill="#5d7350" font-weight="600">
+      P07 / 宠物互动与生活动作
+    </text>
+    <text x="45" y="90" font-size="14" fill="#919c7d" font-weight="400">
+      主界面点击「互动」或宠物打开面板；选择动作后收起，回到完整 3D 场景。
+    </text>
+    <rect x="45" y="125" width="355" height="675" rx="28" fill="#fffdf2" />
+    <rect x="55" y="135" width="335" height="655" rx="23" fill="#c9dfb1" />
+    <text x="74" y="173" font-size="16" fill="#5d7350" font-weight="600">
+      ☘ 宠物小庭院
+    </text>
+    <text x="74" y="204" font-size="11" fill="#5d7350" font-weight="400">
+      已同步 · 云存档
+    </text>
+    <ellipse cx="220" cy="446" rx="105" ry="28" fill="#adc78f" />
+    <use href="#cat" x="155" y="267" width="130" height="175" />
+    <rect x="55" y="485" width="335" height="305" rx="22" fill="#fffbed" />
+    <text x="76" y="520" font-size="16" fill="#5d7350" font-weight="600">
+      陪伙伴过好每一天
+    </text>
+    <text x="76" y="544" font-size="10" fill="#a0a68a" font-weight="400">
+      动作结束后继续工作或散步
+    </text>
+    <rect x="70" y="563" width="94" height="94" rx="12" fill="#eff0dc" />
+    <text x="101" y="596" font-size="25" fill="#5d7350" font-weight="400">
+      🐾
+    </text>
+    <text x="104" y="621" font-size="12" fill="#5d7350" font-weight="600">
+      跳跃
+    </text>
+    <text x="83" y="641" font-size="9" fill="#9aa686" font-weight="400">
+      开心跳两下
+    </text>
+    <rect x="173" y="563" width="94" height="94" rx="12" fill="#eff0dc" />
+    <text x="204" y="596" font-size="25" fill="#5d7350" font-weight="400">
+      🧸
+    </text>
+    <text x="207" y="621" font-size="12" fill="#5d7350" font-weight="600">
+      坐下
+    </text>
+    <text x="186" y="641" font-size="9" fill="#9aa686" font-weight="400">
+      安静歇一会
+    </text>
+    <rect x="276" y="563" width="94" height="94" rx="12" fill="#eff0dc" />
+    <text x="307" y="596" font-size="25" fill="#5d7350" font-weight="400">
+      🥣
+    </text>
+    <text x="310" y="621" font-size="12" fill="#5d7350" font-weight="600">
+      吃饭
+    </text>
+    <text x="289" y="641" font-size="9" fill="#9aa686" font-weight="400">
+      去食盆开饭
+    </text>
+    <rect x="70" y="668" width="94" height="94" rx="12" fill="#eff0dc" />
+    <text x="101" y="701" font-size="25" fill="#5d7350" font-weight="400">
+      🛁
+    </text>
+    <text x="104" y="726" font-size="12" fill="#5d7350" font-weight="600">
+      洗澡
+    </text>
+    <text x="83" y="746" font-size="9" fill="#9aa686" font-weight="400">
+      去浴盆洗香香
+    </text>
+    <rect x="173" y="668" width="94" height="94" rx="12" fill="#eff0dc" />
+    <text x="204" y="701" font-size="25" fill="#5d7350" font-weight="400">
+      💧
+    </text>
+    <text x="207" y="726" font-size="12" fill="#5d7350" font-weight="600">
+      饮水
+    </text>
+    <text x="186" y="746" font-size="9" fill="#9aa686" font-weight="400">
+      去水碗喝水
+    </text>
+    <rect x="276" y="668" width="94" height="94" rx="12" fill="#eff0dc" />
+    <text x="307" y="701" font-size="25" fill="#5d7350" font-weight="400">
+      🧶
+    </text>
+    <text x="310" y="726" font-size="12" fill="#5d7350" font-weight="600">
+      玩耍
+    </text>
+    <text x="289" y="746" font-size="9" fill="#9aa686" font-weight="400">
+      追追毛线球
+    </text>
+    <rect x="438" y="135" width="716" height="108" rx="16" fill="#fffdf2" />
+    <text x="462" y="167" font-size="18" fill="#5d7350" font-weight="600">
+      🐾 跳跃
+    </text>
+    <text x="462" y="197" font-size="14" fill="#8c9879" font-weight="400">
+      原地屈腿 → 两次起跳 → 落地恢复
+    </text>
+    <text x="462" y="223" font-size="11" fill="#b2a77d" font-weight="400">
+      jump · 2.4 秒
+    </text>
+    <rect x="438" y="258" width="716" height="108" rx="16" fill="#fffdf2" />
+    <text x="462" y="290" font-size="18" fill="#5d7350" font-weight="600">
+      🧸 坐下
+    </text>
+    <text x="462" y="320" font-size="14" fill="#8c9879" font-weight="400">
+      缓慢坐下 → 前爪休息、尾巴轻摆 → 起身
+    </text>
+    <text x="462" y="346" font-size="11" fill="#b2a77d" font-weight="400">
+      sit · 8 秒
+    </text>
+    <rect x="438" y="381" width="716" height="108" rx="16" fill="#fffdf2" />
+    <text x="462" y="413" font-size="18" fill="#5d7350" font-weight="600">
+      🥣 吃饭
+    </text>
+    <text x="462" y="443" font-size="14" fill="#8c9879" font-weight="400">
+      寻路到食盆 → 低头咀嚼 → 恢复活动
+    </text>
+    <text x="462" y="469" font-size="11" fill="#b2a77d" font-weight="400">
+      feed / eat · 4 秒
+    </text>
+    <rect x="438" y="504" width="716" height="108" rx="16" fill="#fffdf2" />
+    <text x="462" y="536" font-size="18" fill="#5d7350" font-weight="600">
+      🛁 洗澡
+    </text>
+    <text x="462" y="566" font-size="14" fill="#8c9879" font-weight="400">
+      寻路到浴盆 → 入盆搓洗、泡泡 → 出盆
+    </text>
+    <text x="462" y="592" font-size="11" fill="#b2a77d" font-weight="400">
+      bath · 7 秒
+    </text>
+    <rect x="438" y="627" width="716" height="108" rx="16" fill="#fffdf2" />
+    <text x="462" y="659" font-size="18" fill="#5d7350" font-weight="600">
+      💧 饮水
+    </text>
+    <text x="462" y="689" font-size="14" fill="#8c9879" font-weight="400">
+      寻路到水碗 → 低头舔水、水滴 → 恢复
+    </text>
+    <text x="462" y="715" font-size="11" fill="#b2a77d" font-weight="400">
+      drink · 4.5 秒
+    </text>
+    <text x="440" y="792" font-size="13" fill="#5d7350" font-weight="400">
+      室内与庭院各有食盆、水碗、浴盆。生产中互动，结束后回到工作站。
+    </text>
+    <text x="45" y="847" font-size="12" fill="#9aa58b" font-weight="400">
+      PID V2.2 · H5 v0.5 ·
+      中保真交互原型，非实机截图；正式骨骼动画仍待资源制作。
+    </text>
+  </g>
+</svg>

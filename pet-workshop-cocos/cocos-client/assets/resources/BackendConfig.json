@@ -1,0 +1,5 @@
+{
+  "apiOrigin": "",
+  "allowLocalHttp": false,
+  "notes": "Web uses same-origin /api. WeChat and App require your HTTPS backend. Never put AppSecret here."
+}

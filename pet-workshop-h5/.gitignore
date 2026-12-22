@@ -1,0 +1,16 @@
+.local-data/
+.local-backups/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+.env
+node_modules/
+__pycache__/
+
+
+.local-build/
+mobile/Resources/
+mobile/*.xcodeproj/
+
+artifacts/*.ipa
+*.mobileprovision

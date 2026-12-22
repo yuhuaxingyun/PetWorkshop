@@ -1,0 +1,28 @@
+name: LittlePawWeb
+targets:
+  LittlePawWeb:
+    type: application
+    platform: iOS
+    deploymentTarget: '16.0'
+    sources:
+      - ios/App.swift
+      - path: Resources
+        buildPhase: resources
+    dependencies:
+      - sdk: WebKit.framework
+      - sdk: UIKit.framework
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.littlepawdays.web
+        MARKETING_VERSION: 0.10.0
+        CURRENT_PROJECT_VERSION: 2
+        SWIFT_VERSION: '5.0'
+        CLANG_ENABLE_OBJC_ARC: YES
+        ENABLE_DEBUG_DYLIB: NO
+        TARGETED_DEVICE_FAMILY: '1'
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_FILE: ios/Info.plist
+        INFOPLIST_KEY_CFBundleDisplayName: 宠物打工日记
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait

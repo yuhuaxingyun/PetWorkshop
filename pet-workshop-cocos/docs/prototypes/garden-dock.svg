@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 128" width="1170" height="384" font-family="PingFang SC, sans-serif">
+<rect x="0" y="0" width="390" height="128" rx="0" fill="#dbded3"/>
+<rect x="9" y="45" width="372" height="70" rx="12" fill="#d7b985"/>
+<rect x="9" y="42" width="372" height="70" rx="12" fill="#fffbeb"/>
+<g transform="translate(48.6 57) scale(1 -1)">
+<circle cx="0" cy="-3" r="26" fill="#c19c65"/>
+<circle cx="0" cy="0" r="26" fill="#fff9df"/>
+<circle cx="0" cy="0" r="24" fill="#ebc88e"/>
+<circle cx="0" cy="2" r="22" fill="#fff0c8"/>
+<path d="M-16.12 14.819999999999999 -11.44 18.2 -5.2 20.54" fill="none" stroke="#fff9df" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="-16" y="-12" width="32" height="24" rx="4" fill="#784928"/>
+<rect x="-15" y="-10" width="30" height="22" rx="3" fill="#bc6c42"/>
+<path d="M0 -9 -6 -7 -13 -8 -13 11 -6 12 0 10Z" fill="#fffdf3"/>
+<path d="M-3 6 -9 6.7" fill="none" stroke="#ceae7b" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-3 2 -9 2.7" fill="none" stroke="#ceae7b" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-3 -2 -9 -1.3" fill="none" stroke="#ceae7b" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M0 -9 6 -7 13 -8 13 11 6 12 0 10Z" fill="#ffedbe"/>
+<path d="M3 6 9 6.7" fill="none" stroke="#ceae7b" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M3 2 9 2.7" fill="none" stroke="#ceae7b" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M3 -2 9 -1.3" fill="none" stroke="#ceae7b" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M0 10 0 -9" fill="none" stroke="#b6844f" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M7 11 10 11 10 3 8.5 5 7 3Z" fill="#df6349"/>
+</g><text x="48.6" y="103" text-anchor="middle" fill="#405636" font-size="12" font-weight="bold">日记</text>
+<g transform="translate(121.8 57) scale(1 -1)">
+<circle cx="0" cy="-3" r="26" fill="#c19c65"/>
+<circle cx="0" cy="0" r="26" fill="#fff9df"/>
+<circle cx="0" cy="0" r="24" fill="#ebc88e"/>
+<circle cx="0" cy="2" r="22" fill="#fff0c8"/>
+<path d="M-16.12 14.819999999999999 -11.44 18.2 -5.2 20.54" fill="none" stroke="#fff9df" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M4 -8 9 -13 15 -13 17 -10 14 -8 11 -10" fill="none" stroke="#a13d52" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="-2" cy="1" r="14" fill="#a43c56"/>
+<circle cx="-2" cy="2" r="12.7" fill="#ee7180"/>
+<path d="M-13 5 -7 4 -1 0 3 -5" fill="none" stroke="#ffb2ac" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-10 7 -4 6 2 2 6 -3" fill="none" stroke="#ffb2ac" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-7 9 -1 8 5 4 9 -1" fill="none" stroke="#ffb2ac" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-12 -5 -6 -1 0 5 3 12" fill="none" stroke="#ab3950" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-8 -9 -1 -4 5 3 8 9" fill="none" stroke="#bd445a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-3 -11 4 -6 9 0" fill="none" stroke="#ffd0bb" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+</g><text x="121.8" y="103" text-anchor="middle" fill="#405636" font-size="12" font-weight="bold">互动</text>
+<g transform="translate(195 46) scale(1 -1)">
+<circle cx="0" cy="-3" r="37" fill="#c19c65"/>
+<circle cx="0" cy="0" r="37" fill="#fff9df"/>
+<circle cx="0" cy="0" r="35" fill="#eba343"/>
+<circle cx="0" cy="2" r="33" fill="#ffda84"/>
+<path d="M-22.94 21.09 -16.28 25.9 -7.4 29.23" fill="none" stroke="#fff9df" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="-14" y="-19" width="28" height="6" rx="3" fill="#65442c"/>
+<path d="M-24 5 -18 -11 -12 -17 12 -17 18 -11 24 5Z" fill="#784928"/>
+<path d="M-21 4 -16 -10 -11 -14 11 -14 16 -10 21 4Z" fill="#489c91"/>
+<path d="M-21 6 -20 17 -10 10 10 10 20 17 21 6Z" fill="#784928"/>
+<path d="M-19 6 -18 14 -9 8 9 8 18 14 19 6Z" fill="#fff9df"/>
+<rect x="-24" y="0" width="48" height="11" rx="5.4" fill="#fff9df"/>
+<rect x="-21" y="3" width="42" height="7" rx="3.4" fill="#865136"/>
+<circle cx="-15" cy="7" r="3.5" fill="#844522"/>
+<circle cx="-15" cy="7.6" r="2.65" fill="#ba622a"/>
+<circle cx="-15.5" cy="8.4" r="0.85" fill="#ffd482"/>
+<circle cx="-9" cy="7" r="3.5" fill="#844522"/>
+<circle cx="-9" cy="7.6" r="2.65" fill="#e69341"/>
+<circle cx="-9.5" cy="8.4" r="0.85" fill="#ffd482"/>
+<circle cx="-3" cy="7" r="3.5" fill="#844522"/>
+<circle cx="-3" cy="7.6" r="2.65" fill="#ba622a"/>
+<circle cx="-3.5" cy="8.4" r="0.85" fill="#ffd482"/>
+<circle cx="3" cy="7" r="3.5" fill="#844522"/>
+<circle cx="3" cy="7.6" r="2.65" fill="#e69341"/>
+<circle cx="2.5" cy="8.4" r="0.85" fill="#ffd482"/>
+<circle cx="9" cy="7" r="3.5" fill="#844522"/>
+<circle cx="9" cy="7.6" r="2.65" fill="#ba622a"/>
+<circle cx="8.5" cy="8.4" r="0.85" fill="#ffd482"/>
+<circle cx="15" cy="7" r="3.5" fill="#844522"/>
+<circle cx="15" cy="7.6" r="2.65" fill="#e69341"/>
+<circle cx="14.5" cy="8.4" r="0.85" fill="#ffd482"/>
+<circle cx="-12" cy="11" r="3.5" fill="#844522"/>
+<circle cx="-12" cy="11.6" r="2.65" fill="#ba622a"/>
+<circle cx="-12.5" cy="12.4" r="0.85" fill="#ffd482"/>
+<circle cx="-6" cy="11" r="3.5" fill="#844522"/>
+<circle cx="-6" cy="11.6" r="2.65" fill="#e69341"/>
+<circle cx="-6.5" cy="12.4" r="0.85" fill="#ffd482"/>
+<circle cx="0" cy="11" r="3.5" fill="#844522"/>
+<circle cx="0" cy="11.6" r="2.65" fill="#ba622a"/>
+<circle cx="-0.5" cy="12.4" r="0.85" fill="#ffd482"/>
+<circle cx="6" cy="11" r="3.5" fill="#844522"/>
+<circle cx="6" cy="11.6" r="2.65" fill="#e69341"/>
+<circle cx="5.5" cy="12.4" r="0.85" fill="#ffd482"/>
+<circle cx="12" cy="11" r="3.5" fill="#844522"/>
+<circle cx="12" cy="11.6" r="2.65" fill="#ba622a"/>
+<circle cx="11.5" cy="12.4" r="0.85" fill="#ffd482"/>
+<circle cx="0" cy="-9" r="3" fill="#fff9df"/>
+<circle cx="-4" cy="-4.8" r="1.45" fill="#fff9df"/>
+<circle cx="0" cy="-3.3" r="1.45" fill="#fff9df"/>
+<circle cx="4" cy="-4.8" r="1.45" fill="#fff9df"/>
+<path d="M-27 16 -25 20 -23 16 -19 14 -23 13 -25 9 -27 13 -31 14Z" fill="#fffef1"/>
+</g><text x="195" y="103" text-anchor="middle" fill="#8a4820" font-size="14" font-weight="bold">吃饭</text>
+<g transform="translate(268.2 57) scale(1 -1)">
+<circle cx="0" cy="-3" r="26" fill="#c19c65"/>
+<circle cx="0" cy="0" r="26" fill="#fff9df"/>
+<circle cx="0" cy="0" r="24" fill="#ebc88e"/>
+<circle cx="0" cy="2" r="22" fill="#fff0c8"/>
+<path d="M-16.12 14.819999999999999 -11.44 18.2 -5.2 20.54" fill="none" stroke="#fff9df" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-11 -12 10 10" fill="none" stroke="#784928" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-11 -12 10 10" fill="none" stroke="#d9843b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M2 13 7 17 15 9 11 5Z" fill="#4b5c67"/>
+<path d="M4 13 7 15 13 9 11 7Z" fill="#8fa5ad"/>
+<path d="M-9 9 11 -11" fill="none" stroke="#49586a" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-9 9 11 -11" fill="none" stroke="#91a9bc" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="-9" cy="9" r="6.6" fill="#49586a"/>
+<circle cx="-10" cy="10" r="4.9" fill="#9fb3bf"/>
+<path d="M-16 15 -10 9 -7 12 -11 17Z" fill="#fff0c8"/>
+<circle cx="11" cy="-11" r="4.4" fill="#49586a"/>
+<circle cx="11" cy="-11" r="2" fill="#f9deac"/>
+</g><text x="268.2" y="103" text-anchor="middle" fill="#405636" font-size="12" font-weight="bold">升级小店</text>
+<g transform="translate(341.4 57) scale(1 -1)">
+<circle cx="0" cy="-3" r="26" fill="#c19c65"/>
+<circle cx="0" cy="0" r="26" fill="#fff9df"/>
+<circle cx="0" cy="0" r="24" fill="#ebc88e"/>
+<circle cx="0" cy="2" r="22" fill="#fff0c8"/>
+<path d="M-16.12 14.819999999999999 -11.44 18.2 -5.2 20.54" fill="none" stroke="#fff9df" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M0 -11 -1 8" fill="none" stroke="#528052" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M0 -10 -8 -8 -14 2 -6 0Z" fill="#528052"/>
+<path d="M0 -10 10 -7 15 2 6 0Z" fill="#76a75c"/>
+<path d="M-10 13 -5 10 0 17 5 10 10 13 9 4 5 0 0 -2 -6 1 -9 5Z" fill="#b7404f"/>
+<path d="M-8 11 3 6 6 1 0 0 -5 3Z" fill="#f88b85"/>
+<path d="M9 11 8 5 4 1 -2 0 1 6Z" fill="#e65362"/>
+<path d="M-9 -8 9 -8 6 -17 -6 -17Z" fill="#99523a"/>
+<rect x="-10" y="-11" width="20" height="4" rx="2" fill="#ec9559"/>
+<rect x="-6" y="-15" width="12" height="4" rx="1" fill="#cf7346"/>
+</g><text x="341.4" y="103" text-anchor="middle" fill="#405636" font-size="12" font-weight="bold">装扮</text>
+</svg>

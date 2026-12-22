@@ -1,0 +1,10 @@
+{
+  "name": "little-paw-days-cocos",
+  "uuid": "ad58d9b5-c7bd-42ce-89d8-508855d829b9",
+  "creator": {
+    "version": "3.8.8"
+  },
+  "version": "3.8.8",
+  "description": "Shared Cocos client for Web, WeChat Mini Game, Android and iOS",
+  "type": "module"
+}

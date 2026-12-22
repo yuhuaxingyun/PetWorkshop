@@ -1,0 +1,18 @@
+{
+  "web-mobile": {
+    "source": "0d1970dd85b381115fcd8bea2d3de318fa6b7f05ca1a388309eca1b46305d3f1",
+    "output": "064393a7789019b2eed6d329a2eb1419e988b2e9778b66823f3425a9bbd4a6ae"
+  },
+  "wechatgame": {
+    "source": "b3ba95bc8d84986ab3601af5fcf1e9e730b641eb5187f75052948129aa46d2f3",
+    "output": "8693e5acf7f9f5146bac5eb484a578b6fe93c96de57c75ad21b575e4c715e295"
+  },
+  "android": {
+    "source": "d03b8842d7e7694b1c20cac1d83d63455bdf9ec57e570438fc1344dc858462db",
+    "output": "301a7c96e2aaeb3e21e83a202aef323a9e6257d89646c6f58b56d9ba33864b29"
+  },
+  "ios": {
+    "source": "e63e9590b713fb973769939b29d7df9e9ca01cc872eb63e547177f81f282a01c",
+    "output": "0c97891181194f7fea346946337b5c2df6f06dfb65ac9c795d462f75e3c27ac8"
+  }
+}

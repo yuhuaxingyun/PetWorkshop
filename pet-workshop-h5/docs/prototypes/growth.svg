@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 300">
+<rect width="380" height="300" rx="18" fill="#faf5e9"/>
+<path d="M0 72H380" stroke="#ded6c6"/>
+<text x="22" y="34" font-family="sans-serif" font-weight="700" font-size="21" fill="#304c40">升级小店</text>
+<text x="22" y="58" font-family="sans-serif" font-weight="500" font-size="14" fill="#716658">当前等级   Lv.1</text>
+<text x="341" y="40" font-family="sans-serif" font-weight="500" font-size="25" fill="#304c40">×</text>
+<rect x="16" y="86" width="348" height="42" rx="9" fill="white"/>
+<text x="30" y="113" font-family="sans-serif" font-weight="600" font-size="15" fill="#304c40">升级至</text>
+<text x="180" y="113" font-family="sans-serif" font-weight="500" font-size="15" fill="#8c5420">Lv.2</text>
+<rect x="16" y="134" width="348" height="42" rx="9" fill="white"/>
+<text x="30" y="161" font-family="sans-serif" font-weight="600" font-size="15" fill="#304c40">持有金币</text>
+<text x="180" y="161" font-family="sans-serif" font-weight="500" font-size="15" fill="#8c5420">330</text>
+<rect x="16" y="182" width="348" height="42" rx="9" fill="white"/>
+<text x="30" y="209" font-family="sans-serif" font-weight="600" font-size="15" fill="#304c40">本次消耗</text>
+<text x="180" y="209" font-family="sans-serif" font-weight="500" font-size="15" fill="#8c5420">120 金币</text>
+<rect x="18" y="238" width="344" height="46" rx="23" fill="#286750"/>
+<text x="158" y="267" font-family="sans-serif" font-weight="650" font-size="16" fill="white">确认升级</text>
+</svg>

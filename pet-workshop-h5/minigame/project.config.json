@@ -1,0 +1,15 @@
+{
+  "description": "宠物打工日记 · 微信小游戏",
+  "compileType": "game",
+  "appid": "touristappid",
+  "projectname": "little-paw-days",
+  "miniprogramRoot": "./",
+  "setting": {
+    "es6": true,
+    "minified": false,
+    "urlCheck": true
+  },
+  "packOptions": {
+    "ignore": [{ "type": "folder", "value": "src" }]
+  }
+}

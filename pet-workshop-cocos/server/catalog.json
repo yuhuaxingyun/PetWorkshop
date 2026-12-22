@@ -1,0 +1,246 @@
+{
+  "goods": [
+    {
+      "id": "plant",
+      "name": "窗边的小绿植",
+      "emoji": "🪴",
+      "price": 70,
+      "desc": "给小屋添一点绿，也添一点好心情。",
+      "category": "props",
+      "slot": "prop_plant"
+    },
+    {
+      "id": "rug",
+      "name": "云朵软软垫",
+      "emoji": "☁️",
+      "price": 110,
+      "desc": "忙完一天，躺在云朵上发一会儿呆。",
+      "category": "props",
+      "slot": "prop_rug"
+    },
+    {
+      "id": "lamp",
+      "name": "晚安蘑菇灯",
+      "emoji": "🍄",
+      "price": 150,
+      "desc": "留一盏暖灯，等小店长回家。",
+      "category": "props",
+      "slot": "prop_lamp"
+    },
+    {
+      "id": "flowers",
+      "name": "一束小雏菊",
+      "emoji": "🌼",
+      "price": 90,
+      "desc": "普通的一天，也值得一束小花。",
+      "category": "props",
+      "slot": "prop_flowers"
+    },
+    {
+      "id": "books",
+      "name": "睡前故事集",
+      "emoji": "📚",
+      "price": 130,
+      "desc": "听说读完，就能梦见面包星球。",
+      "category": "props",
+      "slot": "prop_books"
+    },
+    {
+      "id": "sofa",
+      "name": "小店长的沙发",
+      "emoji": "🛋️",
+      "price": 220,
+      "desc": "只有一个规定：可以在这里偷懒。",
+      "category": "props",
+      "slot": "prop_sofa"
+    },
+    {
+      "id": "window_sage",
+      "name": "鼠尾草窗框",
+      "emoji": "🪟",
+      "price": 65,
+      "category": "house",
+      "slot": "window",
+      "desc": "更换外窗与窗格配色。"
+    },
+    {
+      "id": "tree_autumn",
+      "name": "秋日果树",
+      "emoji": "🍁",
+      "price": 110,
+      "category": "yard",
+      "slot": "trees",
+      "desc": "让庭院果树换上秋日颜色。"
+    },
+    {
+      "id": "pond_lotus",
+      "name": "青荷池塘",
+      "emoji": "🪷",
+      "price": 90,
+      "category": "yard",
+      "slot": "pond",
+      "desc": "更换池水与荷花配色。"
+    },
+    {
+      "id": "path_cream",
+      "name": "奶油石子路",
+      "emoji": "🪨",
+      "price": 60,
+      "category": "yard",
+      "slot": "path",
+      "desc": "将院子里的踏步石换成浅色。"
+    },
+    {
+      "id": "coat_gray",
+      "name": "银灰毛色",
+      "emoji": "🐈",
+      "price": 80,
+      "category": "pet",
+      "slot": "coat",
+      "desc": "体验银灰色毛发，不影响能力。"
+    },
+    {
+      "id": "roof_blue",
+      "name": "雾蓝瓦片",
+      "emoji": "🏠",
+      "price": 120,
+      "category": "house",
+      "slot": "roof",
+      "desc": "更换屋顶瓦片配色。"
+    },
+    {
+      "id": "house_pink",
+      "name": "奶油粉外墙",
+      "emoji": "🏡",
+      "price": 130,
+      "category": "house",
+      "slot": "walls",
+      "desc": "为房屋换上温暖外墙。"
+    },
+    {
+      "id": "door_blue",
+      "name": "湖蓝木门",
+      "emoji": "🚪",
+      "price": 70,
+      "category": "house",
+      "slot": "door",
+      "desc": "门与窗格使用湖蓝配色。"
+    },
+    {
+      "id": "awning_coral",
+      "name": "珊瑚遮阳棚",
+      "emoji": "⛱️",
+      "price": 90,
+      "category": "house",
+      "slot": "awning",
+      "desc": "换一顶柔和的条纹棚。"
+    },
+    {
+      "id": "ground_sage",
+      "name": "鼠尾草庭院",
+      "emoji": "🌱",
+      "price": 140,
+      "category": "yard",
+      "slot": "ground",
+      "desc": "庭院草地和土台配色。"
+    },
+    {
+      "id": "fence_white",
+      "name": "象牙白围栏",
+      "emoji": "🪵",
+      "price": 85,
+      "category": "yard",
+      "slot": "fence",
+      "desc": "更换围栏与横梁配色。"
+    },
+    {
+      "id": "bench_walnut",
+      "name": "胡桃木工作台",
+      "emoji": "🪑",
+      "price": 110,
+      "category": "yard",
+      "slot": "bench",
+      "desc": "庭院与室内工作台统一换色。"
+    },
+    {
+      "id": "light_dusk",
+      "name": "日落时分",
+      "emoji": "🌅",
+      "price": 100,
+      "category": "yard",
+      "slot": "light",
+      "desc": "把世界调成暖暖的傍晚。"
+    },
+    {
+      "id": "wall_mint",
+      "name": "薄荷室内墙",
+      "emoji": "🎨",
+      "price": 100,
+      "category": "inside",
+      "slot": "inside_wall",
+      "desc": "进屋后可见的墙面颜色。"
+    },
+    {
+      "id": "floor_oak",
+      "name": "橡木拼板",
+      "emoji": "🟫",
+      "price": 95,
+      "category": "inside",
+      "slot": "inside_floor",
+      "desc": "室内地板换成深橡木色。"
+    },
+    {
+      "id": "sofa_rose",
+      "name": "玫瑰沙发套",
+      "emoji": "🛋️",
+      "price": 80,
+      "category": "inside",
+      "slot": "inside_sofa",
+      "desc": "给室内沙发换套软装。"
+    },
+    {
+      "id": "bed_linen",
+      "name": "海盐床品",
+      "emoji": "🛏️",
+      "price": 80,
+      "category": "inside",
+      "slot": "inside_bed",
+      "desc": "宠物床垫和枕头的新配色。"
+    },
+    {
+      "id": "outfit_berry",
+      "name": "莓果围裙",
+      "emoji": "👕",
+      "price": 65,
+      "category": "pet",
+      "slot": "outfit",
+      "desc": "宠物围裙与口袋即时换色。"
+    },
+    {
+      "id": "hat_beret",
+      "name": "栗子贝雷帽",
+      "emoji": "🧢",
+      "price": 75,
+      "category": "pet",
+      "slot": "hat",
+      "desc": "把厨师帽换成一顶贝雷帽。"
+    }
+  ],
+  "orders": [
+    {
+      "name": "松鼠阿栗",
+      "qty": 3,
+      "reward": 35
+    },
+    {
+      "name": "刺猬小团",
+      "qty": 6,
+      "reward": 75
+    },
+    {
+      "name": "兔子小白",
+      "qty": 9,
+      "reward": 120
+    }
+  ]
+}

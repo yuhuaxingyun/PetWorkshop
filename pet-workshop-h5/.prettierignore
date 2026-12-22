@@ -1,0 +1,16 @@
+node_modules/
+.local-data/
+.local-backups/
+*.sqlite*
+/index.html
+/cloud-client.js
+/courtyard3d.js
+
+client/art/
+
+.local-build/
+minigame/runtime/
+minigame/shared/
+minigame/game.js
+mobile/Resources/
+mobile/*.xcodeproj/

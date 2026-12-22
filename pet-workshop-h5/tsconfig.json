@@ -1,0 +1,13 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "module": "none",
+    "lib": ["ES2020", "DOM", "DOM.Iterable"],
+    "strict": true,
+    "skipLibCheck": true,
+    "outDir": ".local-build/ts",
+    "rootDir": "client",
+    "types": []
+  },
+  "include": ["client/**/*.ts"]
+}

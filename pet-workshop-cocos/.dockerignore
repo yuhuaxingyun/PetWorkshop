@@ -1,0 +1,17 @@
+.local-data
+.local-backups
+*.sqlite*
+.env
+node_modules
+.git
+
+.local-build/
+.local-test/
+cocos-client/library/
+cocos-client/temp/
+cocos-client/local/
+cocos-client/profiles/
+cocos-client/build/*
+!cocos-client/build/web-mobile/
+
+artifacts/

@@ -1,0 +1,22 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "module": "ESNext",
+    "moduleResolution": "node",
+    "lib": ["ES2020", "DOM"],
+    "strict": true,
+    "allowJs": true,
+    "checkJs": false,
+    "skipLibCheck": true,
+    "experimentalDecorators": true,
+    "useDefineForClassFields": false,
+    "noEmit": true,
+    "types": [],
+    "baseUrl": ".",
+    "paths": { "cc": ["../node_modules/@cocos/creator-types/engine/cc.d.ts"] }
+  },
+  "include": [
+    "assets/scripts/**/*",
+    "../node_modules/@cocos/creator-types/engine.d.ts"
+  ]
+}

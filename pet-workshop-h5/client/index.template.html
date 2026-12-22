@@ -1,0 +1,993 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#c6ebfa" />
+    <title>宠物打工日记 · 我的小庭院</title>
+    <style>
+      /* APP_STYLES */
+    </style>
+  </head>
+  <body class="booting">
+    <div id="boot-veil" aria-live="polite">
+      <div class="boot-card">
+        <div class="boot-paw">🐾</div>
+        <div class="boot-text">正在进入庭院…</div>
+      </div>
+    </div>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <symbol id="i-shop" viewBox="0 0 24 24">
+          <path
+            d="M3 10h18l-2-6H5l-2 6ZM4 10v10h16V10M9 20v-6h6v6M3 10c0 3 4 3 4 0 0 3 5 3 5 0 0 3 5 3 5 0 0 3 4 3 4 0"
+          />
+        </symbol>
+        <symbol id="i-home" viewBox="0 0 24 24">
+          <path d="m3 10 9-7 9 7M5 9v12h14V9M9 21v-8h6v8" />
+        </symbol>
+        <symbol id="i-book" viewBox="0 0 24 24">
+          <path
+            d="M5 3h14v18H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM5 3v18M9 7h6M9 11h6M9 15h4"
+          />
+        </symbol>
+        <symbol id="i-paw" viewBox="0 0 24 24">
+          <ellipse cx="7" cy="7" rx="2" ry="3" />
+          <ellipse cx="16" cy="6" rx="2" ry="3" />
+          <ellipse cx="21" cy="11" rx="1.5" ry="2.5" />
+          <ellipse cx="2.8" cy="12" rx="1.5" ry="2.5" />
+          <path d="M5 18c0-3 4-7 7-7s7 4 7 7c0 4-4 1-7 1s-7 3-7-1Z" />
+        </symbol>
+        <symbol id="cat" viewBox="0 0 160 185">
+          <path
+            d="M125 142q40 1 24-30"
+            fill="none"
+            stroke="#dcaa6b"
+            stroke-width="17"
+            stroke-linecap="round"
+          />
+          <ellipse
+            cx="80"
+            cy="176"
+            rx="55"
+            ry="7"
+            fill="#8f875e"
+            opacity=".13"
+          />
+          <path
+            d="M44 105q-11 24-7 52 4 22 19 14l6-7h34l7 7q20 7 20-14l-7-52Z"
+            fill="#e5b77c"
+            stroke="#b18c5b"
+            stroke-width="2"
+          />
+          <path d="m49 113 13 13h37l13-13-4 45H50Z" fill="#7e9677" />
+          <path
+            d="M68 126v24h26v-24"
+            stroke="#a9b99b"
+            stroke-width="2"
+            fill="none"
+          />
+          <path
+            d="m50 96 12 29m47-29-11 29"
+            stroke="#f7f2de"
+            stroke-width="8"
+          />
+          <path
+            d="m33 52-2-37q0-10 10-4l28 19m27-2 28-20q10-7 10 6l-3 42"
+            fill="#e7bb83"
+            stroke="#b18c5b"
+            stroke-width="2"
+          />
+          <path d="m40 21 3 30 19-13m39 0 24-18-2 30" fill="#d6977b" />
+          <path
+            d="M26 65q-1-40 54-40 53 0 54 40v19q-1 33-53 34-53-1-55-34Z"
+            fill="#edc58e"
+            stroke="#b18c5b"
+            stroke-width="2"
+          />
+          <path
+            d="m65 27 3 14m12-16v16m13-14-2 14"
+            stroke="#ce9b60"
+            stroke-width="5"
+            stroke-linecap="round"
+          />
+          <ellipse cx="48" cy="86" rx="12" ry="7" fill="#e8a288" opacity=".7" />
+          <ellipse
+            cx="114"
+            cy="86"
+            rx="12"
+            ry="7"
+            fill="#e8a288"
+            opacity=".7"
+          />
+          <path
+            d="M52 69q6-8 12 0m33 0q6-8 12 0"
+            fill="none"
+            stroke="#655444"
+            stroke-width="3"
+            stroke-linecap="round"
+          />
+          <path d="m76 80 9 0-4 5Z" fill="#a66f59" />
+          <path
+            d="M81 86q-1 9-9 5m9-5q1 9 9 5"
+            fill="none"
+            stroke="#8c6753"
+            stroke-width="2"
+            stroke-linecap="round"
+          />
+          <path
+            d="M27 79 10 76m17 11-16 3m123-11 16-3m-16 11 16 3"
+            stroke="#b18b60"
+            stroke-width="2"
+            stroke-linecap="round"
+          />
+          <ellipse
+            cx="41"
+            cy="129"
+            rx="11"
+            ry="16"
+            fill="#edc58e"
+            transform="rotate(20 41 129)"
+          />
+          <ellipse
+            cx="118"
+            cy="129"
+            rx="11"
+            ry="16"
+            fill="#edc58e"
+            transform="rotate(-20 118 129)"
+          />
+          <path
+            d="M56 28q-4-13 9-16 3-16 18-11 14-6 19 9 16 3 9 18Z"
+            fill="#fffbee"
+            stroke="#d7c9aa"
+            stroke-width="2"
+          />
+          <path
+            d="M60 27h46v9H60Z"
+            fill="#fffbee"
+            stroke="#d7c9aa"
+            stroke-width="2"
+          />
+        </symbol>
+        <symbol id="bread" viewBox="0 0 70 45">
+          <path
+            d="M7 37C-5 15 12-2 26 7c9-12 24-6 27 3 18 1 19 18 10 27Z"
+            fill="#d59f5f"
+            stroke="#b1834b"
+            stroke-width="1.5"
+          />
+          <path
+            d="m23 13-5 13m20-15-5 15m20-10-5 12"
+            stroke="#f4d5a0"
+            stroke-width="4"
+            stroke-linecap="round"
+          />
+        </symbol>
+      </defs>
+    </svg>
+    <div class="layout">
+      <main class="main">
+        <header class="topbar">
+          <div class="breadcrumb">
+            ☘ 宠物小庭院 <span id="crumb">我的小店</span>
+          </div>
+          <button id="account-open" class="account-chip">
+            <span id="account-label">登录 / 云存档</span>
+          </button>
+          <div class="wallet" aria-label="金币余额">
+            <span class="coin">✦</span><span id="coins">280</span
+            ><small>小店金币</small>
+          </div>
+        </header>
+        <section id="shop-view" class="view">
+          <div class="scene-card" id="scene">
+            <div class="cloud-statusbar">
+              <span id="cloud-status" role="status" aria-live="polite"
+                >本地试玩</span
+              ><button id="cloud-retry" hidden>重试</button>
+            </div>
+            <div class="scene-label">
+              <i class="dot"></i><span id="scene-label">麦麦的面包店</span>
+            </div>
+            <div class="garden-day">陪伴第 <b id="days">1</b> 天</div>
+            <div class="profile-strip">
+              <div class="avatar">🐱</div>
+              <div class="profile-info">
+                <span data-name>麦麦</span>
+                <button id="rename" aria-label="修改伙伴名字">✎</button>
+                <div class="love-line">
+                  <div class="bar">
+                    <i id="love-bar" style="width: 35%"></i>
+                  </div>
+                  <span id="love-text">35 / 100</span>
+                </div>
+              </div>
+            </div>
+            <div class="garden-shortcuts">
+              <button id="business-btn" aria-label="开始营业">
+                <span class="shortcut-art work-icon"
+                  >🍞<i id="earnings">0</i></span
+                ><span id="business-label">开店营业</span></button
+              ><button data-go="room">
+                <span class="shortcut-art">🏡</span>装扮家园</button
+              ><button data-go="diary">
+                <span class="shortcut-art">📔</span>成长日记</button
+              ><button data-go="settings">
+                <span class="shortcut-art">🎒</span>我的背包
+              </button>
+            </div>
+            <div class="world-tools">
+              <button id="camera-home" aria-label="恢复默认3D视角">⌖</button
+              ><span>重置视角</span>
+            </div>
+            <div class="world-status">
+              🐾 <span id="pet-activity">在院子里散步</span>
+            </div>
+            <div class="world-tip">
+              点击空地去散步 · 拖动旋转视角 · 滚轮缩放
+            </div>
+            <div class="garden-side">
+              <button id="task-toggle">
+                <span class="shortcut-art">🎁</span
+                ><i class="notify-dot"></i>每日任务
+              </button>
+            </div>
+            <div class="speech" id="speech">今天的阳光，和面包一样暖～</div>
+            <svg
+              class="bakery"
+              viewBox="0 0 720 1120"
+              preserveAspectRatio="xMidYMid slice"
+              role="img"
+              aria-label="蓝天白云下的绿色庭院，橘猫麦麦在面包小屋前等你喂食和陪玩"
+            >
+              <defs>
+                <linearGradient id="sky" x2="0" y2="1">
+                  <stop stop-color="#c6ebfa" />
+                  <stop offset="1" stop-color="#edf8db" />
+                </linearGradient>
+                <linearGradient id="grass" x2="0" y2="1">
+                  <stop stop-color="#c3e6a3" />
+                  <stop offset=".55" stop-color="#b3d884" />
+                  <stop offset="1" stop-color="#d3df91" />
+                </linearGradient>
+                <linearGradient id="roof" x2="0" y2="1">
+                  <stop stop-color="#e5a16a" />
+                  <stop offset="1" stop-color="#c88050" />
+                </linearGradient>
+                <pattern
+                  id="roofTiles"
+                  width="37"
+                  height="29"
+                  patternUnits="userSpaceOnUse"
+                >
+                  <path
+                    d="M0 0q18 21 37 0"
+                    fill="none"
+                    stroke="#b97c4d"
+                    stroke-width="2"
+                    opacity=".35"
+                  />
+                </pattern>
+                <pattern
+                  id="grassDots"
+                  width="76"
+                  height="67"
+                  patternUnits="userSpaceOnUse"
+                >
+                  <path
+                    d="m14 21 3-6 4 6m31 28 3-8 4 7"
+                    fill="none"
+                    stroke="#8cbe68"
+                    stroke-width="2"
+                    opacity=".45"
+                  />
+                </pattern>
+              </defs>
+              <rect width="720" height="1120" fill="url(#sky)" />
+              <g class="cloud" fill="#fff" opacity=".85">
+                <path
+                  d="M-31 140q-5-25 24-26 5-30 35-19 16-30 42-7 27-6 32 21 33 9 24 31Z"
+                />
+                <path
+                  d="M331 90q-2-16 19-19 10-27 33-15 24-16 36 6 26-2 27 24Z"
+                />
+                <path
+                  d="M543 176q-9-24 18-28 11-24 34-8 18-32 41-8 28-3 31 23 29 3 20 24Z"
+                />
+              </g>
+              <circle cx="568" cy="91" r="34" fill="#fff5b6" opacity=".65" />
+              <circle cx="568" cy="91" r="23" fill="#ffed9a" />
+              <path
+                d="M0 285q81-94 175-42 80-106 188-24 115-74 215-1 98-33 142 25v244H0Z"
+                fill="#c2dea2"
+              />
+              <path
+                d="M0 343q116-75 223-18 103-81 229-20 163-80 268-7v273H0Z"
+                fill="#a8cf88"
+              />
+              <path
+                d="M0 397q196-72 353-17 185-35 367 3v737H0Z"
+                fill="url(#grass)"
+              />
+              <path
+                d="M0 428q166-30 320-14 211-47 400-2v708H0Z"
+                fill="url(#grassDots)"
+              />
+              <path
+                d="M539 519q-126 115-15 190 132 68 65 133-82 69-13 278H386q-53-214 70-317 85-56-12-105-122-72 44-184Z"
+                fill="#e3d5a0"
+                opacity=".9"
+              />
+              <path
+                d="M539 531q-103 115-8 174 125 72 63 132-84 78-32 236"
+                fill="none"
+                stroke="#f2e6b9"
+                stroke-width="5"
+                opacity=".7"
+              />
+              <!-- a little bakery cottage -->
+              <ellipse
+                cx="507"
+                cy="509"
+                rx="167"
+                ry="28"
+                fill="#82b56b"
+                opacity=".35"
+              />
+              <rect
+                x="393"
+                y="328"
+                width="231"
+                height="183"
+                rx="12"
+                fill="#fff0cc"
+                stroke="#c7ae73"
+                stroke-width="3"
+              />
+              <path d="M382 343h253v31H382Z" fill="#e5c995" />
+              <path
+                d="M362 340 477 229q21-16 43 0l129 111Z"
+                fill="url(#roof)"
+                stroke="#c68e59"
+                stroke-width="4"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M362 340 477 229q21-16 43 0l129 111Z"
+                fill="url(#roofTiles)"
+              />
+              <path
+                d="m355 344 129-119q14-11 29 0l141 119"
+                stroke="#ffe0ac"
+                stroke-width="13"
+                fill="none"
+                stroke-linecap="round"
+              />
+              <path
+                d="M564 264v-48h29v73"
+                fill="#d9ab7a"
+                stroke="#bc9363"
+                stroke-width="3"
+              />
+              <path
+                d="M560 215h37"
+                stroke="#e9c49b"
+                stroke-width="9"
+                stroke-linecap="round"
+              />
+              <path
+                d="M580 195q-23-20-3-32m7-6q15-13 0-26"
+                stroke="#fffaf0"
+                stroke-width="12"
+                fill="none"
+                stroke-linecap="round"
+                opacity=".6"
+              />
+              <path
+                d="M469 508v-95q0-36 32-36t32 36v95Z"
+                fill="#91ac7c"
+                stroke="#6f9666"
+                stroke-width="4"
+              />
+              <path d="M478 422q23-20 46 0v30h-46Z" fill="#d9edc3" />
+              <path
+                d="M500 407v47m-23-20h47"
+                stroke="#7a9a6d"
+                stroke-width="4"
+              />
+              <circle cx="522" cy="469" r="4" fill="#f9e3a0" />
+              <path
+                d="M462 511h78"
+                stroke="#dfc28f"
+                stroke-width="10"
+                stroke-linecap="round"
+              />
+              <rect
+                x="554"
+                y="388"
+                width="48"
+                height="53"
+                rx="16"
+                fill="#b7d6d2"
+                stroke="#d4b881"
+                stroke-width="5"
+              />
+              <path
+                d="M579 388v53m-24-26h48"
+                stroke="#fff5d5"
+                stroke-width="4"
+              />
+              <rect
+                x="550"
+                y="442"
+                width="57"
+                height="10"
+                rx="4"
+                fill="#bd9465"
+              />
+              <path
+                d="M556 441q0-22 12-14 6-20 15-7 10-12 17 5v16"
+                fill="#83a66b"
+              />
+              <circle cx="563" cy="425" r="5" fill="#f2c2a0" />
+              <circle cx="584" cy="420" r="5" fill="#f8df8e" />
+              <rect
+                x="425"
+                y="345"
+                width="147"
+                height="32"
+                rx="8"
+                fill="#fff9e4"
+                stroke="#d5b87c"
+                stroke-width="2"
+              />
+              <text
+                x="498"
+                y="367"
+                text-anchor="middle"
+                font-size="17"
+                fill="#8c8054"
+                font-weight="600"
+                letter-spacing="2"
+                id="cottage-sign"
+              >
+                麦麦面包屋
+              </text>
+              <!-- fence -->
+              <g stroke="#dacb96" stroke-width="9" stroke-linecap="round">
+                <path
+                  d="M0 511 186 530m-186 32 185 16m438-63 97-13m-97 62 97-12"
+                />
+              </g>
+              <g fill="#fff2cf" stroke="#d5c293" stroke-width="2">
+                <path
+                  d="m18 490 10-13 10 15v108H18Zm47 8 10-13 10 15v108H65Zm49 5 10-13 10 15v108h-20Zm48 7 10-13 10 15v108h-20Zm484-18 10-13 10 13v101h-20Zm48-7 10-13 10 13v101h-20Z"
+                />
+              </g>
+              <!-- lush tree -->
+              <g class="tree-sway">
+                <path
+                  d="M95 475q16-81 2-152l33-8q-13 91 4 166Z"
+                  fill="#b49661"
+                />
+                <path
+                  d="m109 385-43-43m48 19 43-51"
+                  stroke="#ac8d59"
+                  stroke-width="14"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M10 321q-46-58 14-88-18-65 45-78 29-63 84-18 63-11 65 48 58 29 15 75 13 62-52 67-43 47-91 5-50 23-80-11Z"
+                  fill="#85b96d"
+                  stroke="#79ad64"
+                  stroke-width="3"
+                />
+                <path
+                  d="M13 239q-7-51 52-60 31-59 84-16 58-7 58 43-48-17-63 20-46-26-72 15-24-17-59-2Z"
+                  fill="#a7cf82"
+                />
+                <g fill="#f5d785">
+                  <circle cx="48" cy="270" r="12" />
+                  <circle cx="159" cy="251" r="12" />
+                  <circle cx="113" cy="175" r="11" />
+                </g>
+                <path
+                  d="m48 258 3-7m108-12 3-7m-49-69 3-7"
+                  stroke="#7b9f57"
+                  stroke-width="3"
+                />
+              </g>
+              <!-- pet and feeding place -->
+              <ellipse
+                cx="339"
+                cy="709"
+                rx="110"
+                ry="27"
+                fill="#86ad60"
+                opacity=".28"
+              />
+              <g id="pet-actor">
+                <use href="#cat" x="235" y="443" width="219" height="270" />
+              </g>
+              <ellipse
+                cx="348"
+                cy="780"
+                rx="79"
+                ry="20"
+                fill="#93b467"
+                opacity=".3"
+              />
+              <path
+                d="M284 743h123l-13 34q-48 21-96 0Z"
+                fill="#dba674"
+                stroke="#b38e5a"
+                stroke-width="3"
+              />
+              <ellipse
+                cx="346"
+                cy="744"
+                rx="61"
+                ry="18"
+                fill="#f7deb0"
+                stroke="#ba925b"
+                stroke-width="3"
+              />
+              <ellipse cx="346" cy="746" rx="46" ry="10" fill="#a88954" />
+              <g fill="#e9bf6b">
+                <ellipse cx="325" cy="742" rx="10" ry="5" />
+                <ellipse cx="347" cy="747" rx="9" ry="5" />
+                <ellipse cx="370" cy="741" rx="10" ry="5" />
+                <ellipse cx="344" cy="737" rx="8" ry="4" />
+              </g>
+              <path
+                d="M339 768q5-9 10 0m-16-3 1-3m19 3-1-3"
+                stroke="#fff0cc"
+                stroke-width="3"
+                fill="none"
+                stroke-linecap="round"
+              />
+              <!-- bakery sign -->
+              <g transform="translate(541 575) rotate(6)">
+                <path d="M0 29v91" stroke="#a68d59" stroke-width="10" />
+                <rect
+                  x="-45"
+                  y="0"
+                  width="91"
+                  height="62"
+                  rx="6"
+                  fill="#fff2ce"
+                  stroke="#c2a36c"
+                  stroke-width="4"
+                />
+                <use href="#bread" x="-25" y="4" width="50" height="32" />
+                <text
+                  x="0"
+                  y="49"
+                  text-anchor="middle"
+                  font-size="12"
+                  fill="#9b8558"
+                >
+                  今日新鲜出炉
+                </text>
+              </g>
+              <!-- pond and garden -->
+              <ellipse cx="92" cy="845" rx="120" ry="60" fill="#9fba7b" />
+              <ellipse
+                cx="79"
+                cy="837"
+                rx="111"
+                ry="50"
+                fill="#c1e2dc"
+                stroke="#e6dda7"
+                stroke-width="8"
+              />
+              <path
+                d="M0 842q23-9 52 0m34-22q21-8 44 0m-68 38q22-8 42 0"
+                stroke="#e6f4e0"
+                stroke-width="4"
+                fill="none"
+                stroke-linecap="round"
+              />
+              <ellipse cx="111" cy="833" rx="20" ry="9" fill="#9ec282" />
+              <path d="M104 827q7-21 15 0" fill="#f2b5a5" />
+              <g fill="#86ac60">
+                <path
+                  d="m9 796-8-39 20 35-4-47 15 49m80-6 4-32 6 26 18-37-7 46"
+                />
+              </g>
+              <g transform="translate(647 769)">
+                <path
+                  d="M0 0v80m-2-35q-29-36-37-10 5 23 37 19m4-20q32-37 37-13-1 21-37 23"
+                  stroke="#6e9e4c"
+                  stroke-width="5"
+                  fill="#8db660"
+                />
+                <g fill="#f4d377">
+                  <ellipse cy="-22" rx="10" ry="20" />
+                  <ellipse cy="22" rx="10" ry="20" />
+                  <ellipse cx="-22" rx="20" ry="10" />
+                  <ellipse cx="22" rx="20" ry="10" />
+                  <ellipse
+                    rx="10"
+                    ry="20"
+                    transform="rotate(45) translate(0 -22)"
+                  />
+                  <ellipse
+                    rx="10"
+                    ry="20"
+                    transform="rotate(-45) translate(0 -22)"
+                  />
+                </g>
+                <circle r="17" fill="#ad8753" />
+                <circle r="11" fill="#c19a5c" />
+              </g>
+              <g class="butterfly" transform="translate(199 638)">
+                <path
+                  d="M0 0q-25-29-28-2 5 17 28 2m0 0q25-29 28-2-5 17-28 2"
+                  fill="#ffe6a0"
+                />
+                <path
+                  d="M0-4v17"
+                  stroke="#b8a465"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                />
+              </g>
+              <g fill="#f4f4d5">
+                <circle cx="168" cy="790" r="5" />
+                <circle cx="173" cy="783" r="5" />
+                <circle cx="179" cy="790" r="5" />
+                <circle cx="173" cy="796" r="5" />
+                <circle cx="515" cy="749" r="5" />
+                <circle cx="521" cy="742" r="5" />
+                <circle cx="527" cy="749" r="5" />
+                <circle cx="521" cy="755" r="5" />
+              </g>
+              <g fill="#ebc57d">
+                <circle cx="173" cy="790" r="4" />
+                <circle cx="521" cy="749" r="4" />
+              </g>
+              <g fill="#97be6a" opacity=".7">
+                <ellipse cx="34" cy="1011" rx="57" ry="26" />
+                <ellipse cx="692" cy="1006" rx="60" ry="35" />
+              </g>
+            </svg>
+            <button
+              class="pet-hit"
+              id="pet-hit"
+              aria-label="摸摸庭院里的麦麦"
+            ></button>
+            <div class="garden-name">
+              ♡ <span data-name>麦麦</span> <span>· 贪吃小店长</span>
+            </div>
+            <div class="garden-hint">摸摸我，今天也想和你一起玩</div>
+            <div hidden><span id="level"></span><i id="work-bar"></i></div>
+            <div class="house-entrance">
+              <button id="house-toggle">
+                <span class="shortcut-art">🚪</span
+                ><span id="house-toggle-label">进屋看看</span>
+              </button>
+            </div>
+            <div class="order-entrance">
+              <button id="order-toggle">
+                <span class="shortcut-art">📋</span><span>邻居订单</span
+                ><small id="bread-count">0 个面包</small>
+              </button>
+            </div>
+            <section
+              id="decor-drawer"
+              class="decor-drawer"
+              hidden
+              aria-label="场景装扮"
+            >
+              <header>
+                <div>
+                  <b>装扮我们的家</b
+                  ><small id="decor-preview-note"
+                    >预览不扣金币，购买后自动保存</small
+                  >
+                </div>
+                <button id="decor-close" aria-label="关闭装扮">×</button>
+              </header>
+              <div class="decor-tabs" id="decor-tabs">
+                <button data-category="house">房屋</button
+                ><button data-category="yard">庭院</button
+                ><button data-category="inside">室内</button
+                ><button data-category="pet">宠物</button
+                ><button data-category="props">家具</button>
+              </div>
+              <div class="collection-grid" id="furniture"></div>
+            </section>
+            <section
+              id="care-sheet"
+              class="care-sheet"
+              hidden
+              aria-label="宠物动作"
+            >
+              <header>
+                <div>
+                  <b>陪伙伴过好每一天</b
+                  ><small>动作结束后，会回去继续工作或散步</small>
+                </div>
+                <button id="care-close" aria-label="关闭动作菜单">×</button>
+              </header>
+              <div class="care-grid">
+                <button data-care="jump">
+                  🐾<b>跳跃</b><small>开心跳两下</small></button
+                ><button data-care="sit">
+                  🧸<b>坐下</b><small>安静歇一会</small></button
+                ><button data-care="feed">
+                  🥣<b>吃饭</b><small>去食盆开饭</small></button
+                ><button data-care="bath">
+                  🛁<b>洗澡</b><small>去浴盆洗香香</small></button
+                ><button data-care="drink">
+                  💧<b>饮水</b><small>去水碗喝水</small></button
+                ><button data-care="play">
+                  🧶<b>玩耍</b><small>追追毛线球</small>
+                </button>
+              </div>
+            </section>
+            <div id="room-objects" hidden></div>
+            <div class="bottom-actions">
+              <button class="garden-action" data-go="diary">
+                <span class="action-bubble">📖</span>日记</button
+              ><button class="garden-action" id="pet">
+                <span class="action-bubble">🧶</span>互动</button
+              ><button class="garden-action feed-main" id="feed">
+                <span class="action-bubble">🥣</span>吃饭</button
+              ><button class="garden-action" id="upgrade">
+                <span class="action-bubble">🛠️</span>升级小店<small
+                  id="upgrade-cost"
+                ></small></button
+              ><button class="garden-action" data-go="room">
+                <span class="action-bubble">🌷</span>装扮
+              </button>
+            </div>
+            <div class="farm-floor-label">小小庭院 · 慢慢长大</div>
+            <div id="task-sheet" class="task-sheet" hidden>
+              <div class="panel-title">
+                今天的小目标
+                <span
+                  ><span class="tiny" id="task-count">0 / 3</span
+                  ><button
+                    id="task-close"
+                    class="close-task"
+                    aria-label="关闭任务"
+                  >
+                    ×
+                  </button></span
+                >
+              </div>
+              <div class="tasks" id="tasks"></div>
+              <p class="note">
+                每项首次完成可得 15 金币。<br />投喂和玩耍每天前 5
+                次提升亲密度，不花金币。
+              </p>
+            </div>
+            <div hidden>
+              <span id="store-title"></span><span id="status-pill"></span
+              ><span id="work-caption"></span><span id="work-tip"></span
+              ><span id="mood-text"></span><i id="mood-bar"></i
+              ><span id="mood-caption"></span><span id="last-diary"></span
+              ><span id="today"></span>
+            </div>
+          </div>
+        </section>
+        <section id="room-view" class="view" hidden></section>
+        <section id="diary-view" class="view" hidden>
+          <div class="game-backbar">
+            <button data-go="shop" aria-label="返回庭院">‹</button>成长日记
+          </div>
+          <div class="page-heading">
+            <div>
+              <div class="eyebrow">THE ORDINARY IS EXTRAORDINARY</div>
+              <h1>认真收藏，每一个小日子</h1>
+              <p class="subtitle">
+                这里的故事，都来自你和<span data-name>麦麦</span
+                >一起度过的时刻。卡片可以保存为 SVG 图片。
+              </p>
+            </div>
+          </div>
+          <div class="diary-list" id="diary-list"></div>
+        </section>
+        <section id="settings-view" class="view" hidden>
+          <div class="game-backbar">
+            <button data-go="shop" aria-label="返回庭院">‹</button>我的伙伴
+          </div>
+          <div class="page-heading">
+            <div>
+              <div class="eyebrow">HELLO, MY LITTLE FRIEND</div>
+              <h1>很高兴，遇见你</h1>
+              <p class="subtitle">小店可以慢慢经营，我们有很多时间。</p>
+            </div>
+          </div>
+          <div class="panel settings">
+            <section class="account-panel">
+              <div class="panel-title">
+                账号与云存档 <span class="tiny">SERVER SAVE</span>
+              </div>
+              <p id="account-summary">
+                登录同一账号，可在不同设备读取服务端进度。
+              </p>
+              <button id="cloud-login" class="primary">登录 / 注册账号</button>
+              <div id="cloud-user-actions" hidden>
+                <div class="account-actions">
+                  <button id="cloud-refresh" class="outline">刷新云存档</button
+                  ><button id="cloud-password" class="outline">修改密码</button
+                  ><button id="cloud-logout" class="outline">退出账号</button
+                  ><button id="cloud-delete" class="outline danger">
+                    删除账号
+                  </button>
+                </div>
+              </div>
+              <p class="account-tip">
+                首次注册创建独立云端庭院，本地试玩进度不会覆盖云端。
+              </p>
+            </section>
+            <div class="pet-profile">
+              <div class="avatar">🐱</div>
+              <div>
+                <h3><span data-name>麦麦</span></h3>
+                <p>贪吃的小店长 · 喜欢面包，也喜欢你</p>
+              </div>
+            </div>
+            <div class="settings-row">
+              <div>
+                <h3>伙伴的名字</h3>
+                <p>换个昵称，不会改变你们的故事。</p>
+              </div>
+              <button class="outline" id="rename-settings">修改名字</button>
+            </div>
+            <div class="settings-row">
+              <div>
+                <h3 id="save-heading">本地存档</h3>
+                <p id="save-status">
+                  进度保存在当前浏览器。清除数据或更换设备后不会自动同步。
+                </p>
+              </div>
+              <button class="outline" id="export-save">导出备份</button>
+            </div>
+            <div class="settings-row">
+              <div>
+                <h3 id="import-heading">恢复备份</h3>
+                <p id="import-description">
+                  导入从这里导出的 JSON 文件，替换当前试玩进度。
+                </p>
+              </div>
+              <button class="outline" id="import-save">导入存档</button
+              ><input
+                type="file"
+                accept="application/json,.json"
+                id="import-file"
+                hidden
+              />
+            </div>
+            <div class="settings-row">
+              <div>
+                <h3>重新开始</h3>
+                <p id="reset-description">
+                  清空当前浏览器里的试玩进度，重新遇见麦麦。
+                </p>
+              </div>
+              <button class="outline danger" id="reset">重置进度</button>
+            </div>
+            <div class="note" style="display: block">
+              H5 v0.4 ·
+              登录后使用服务端存档和经济校验；未登录保留本地试玩。没有真实支付或广告。尚未部署公共云，也未完成正式发行审核。
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <dialog id="modal">
+      <form id="modal-form">
+        <h2 id="modal-title"></h2>
+        <p id="modal-description"></p>
+        <input id="modal-input" maxlength="8" aria-label="宠物名字" />
+        <div class="buttons">
+          <button type="button" class="outline" id="modal-cancel">取消</button
+          ><button type="submit" class="primary" id="modal-confirm">
+            确定
+          </button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="account-dialog">
+      <form id="account-form">
+        <h2>把小日子，存进云端</h2>
+        <p>
+          同一账号可以继续同一段故事。首次注册开启新庭院，本地试玩进度仍保留。
+        </p>
+        <div class="auth-tabs">
+          <button type="button" class="active" data-auth-tab="login">
+            登录</button
+          ><button type="button" data-auth-tab="register">注册</button>
+        </div>
+        <label class="field-label" for="auth-username">账号</label
+        ><input
+          id="auth-username"
+          autocomplete="username"
+          minlength="3"
+          maxlength="24"
+          pattern="[a-zA-Z0-9_]{3,24}"
+          placeholder="3—24 位字母、数字或下划线"
+          required
+        /><label class="field-label" for="auth-password">密码</label
+        ><input
+          id="auth-password"
+          type="password"
+          autocomplete="current-password"
+          minlength="10"
+          maxlength="128"
+          placeholder="至少 10 个字符"
+          required
+        />
+        <div id="auth-error" class="form-error" role="alert"></div>
+        <button type="submit" id="auth-submit" class="primary auth-submit">
+          登录并读取云存档</button
+        ><button type="button" id="account-cancel" class="auth-cancel">
+          暂时留在本地试玩
+        </button>
+        <div class="auth-note">
+          当前使用账号密码登录。手机号找回、平台授权登录将按发行渠道另行接入。
+        </div>
+      </form>
+    </dialog>
+    <dialog id="security-dialog">
+      <form id="security-form">
+        <h2 id="security-title">账号设置</h2>
+        <p id="security-description"></p>
+        <label class="field-label" for="security-current">当前密码</label
+        ><input
+          id="security-current"
+          type="password"
+          autocomplete="current-password"
+          minlength="10"
+          maxlength="128"
+          required
+        />
+        <div id="security-new-row">
+          <label class="field-label" for="security-new">新密码</label
+          ><input
+            id="security-new"
+            type="password"
+            autocomplete="new-password"
+            minlength="10"
+            maxlength="128"
+          />
+        </div>
+        <div id="security-confirm-row" hidden>
+          <label class="field-label" for="security-confirm"
+            >输入 DELETE 确认</label
+          ><input id="security-confirm" autocomplete="off" />
+        </div>
+        <div id="security-error" class="form-error" role="alert"></div>
+        <div class="buttons">
+          <button type="button" id="security-cancel" class="outline">
+            取消</button
+          ><button type="submit" id="security-submit" class="primary">
+            确认
+          </button>
+        </div>
+      </form>
+    </dialog>
+    <script>
+      // GAME_CODE
+    </script>
+    <script id="cloud-client">
+      // CLOUD_CODE
+    </script>
+    <script id="courtyard-3d">
+      // ART_DATA
+      // SCENE_ASSETS
+      // WORLD_CODE
+      // SCENE_CONTROLS
+    </script>
+  </body>
+</html>

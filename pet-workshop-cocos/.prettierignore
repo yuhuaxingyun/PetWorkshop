@@ -1,0 +1,14 @@
+node_modules/
+.local-data/
+.local-backups/
+*.sqlite*
+/index.html
+
+.local-build/
+.local-test/
+cocos-client/library/
+cocos-client/temp/
+cocos-client/local/
+cocos-client/profiles/
+cocos-client/build/
+

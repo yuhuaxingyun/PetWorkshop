@@ -1,0 +1,17 @@
+{
+  "extends": "./tsconfig.check.json",
+  "compilerOptions": {
+    "module": "CommonJS",
+    "noEmit": false,
+    "outDir": "../.local-test/cocos",
+    "rootDir": "./assets/scripts"
+  },
+  "include": [
+    "assets/scripts/domain/**/*",
+    "assets/scripts/generated/**/*",
+    "assets/scripts/platform/**/*",
+    "assets/scripts/presentation/WorldView.ts",
+    "assets/scripts/presentation/GardenDock.ts",
+    "assets/scripts/presentation/PanelArt.ts"
+  ]
+}

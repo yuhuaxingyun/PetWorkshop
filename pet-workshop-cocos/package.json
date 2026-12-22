@@ -1,0 +1,34 @@
+{
+  "name": "pet-workshop-cocos",
+  "version": "0.19.0",
+  "private": true,
+  "description": "3D pet courtyard with accounts, server-authoritative commands and durable SQLite saves",
+  "scripts": {
+    "build": "npm run sync:cocos && npm run check:cocos && npm run cocos:build:web",
+    "test": "npm run prepare:test:cocos && node --test tests/*.test.cjs",
+    "start": "node server/start.cjs",
+    "test:http": "node scripts/check-http.cjs",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "build:minigame": "npm run sync:cocos && npm run check:cocos && npm run cocos:build:wechat",
+    "build:all": "npm run sync:cocos && npm run check:cocos && npm run cocos:build:web && npm run cocos:build:wechat && npm run cocos:build:android && npm run cocos:build:ios",
+    "sync:cocos": "node scripts/sync-cocos.cjs && prettier --write cocos-client/assets/scripts/generated cocos-client/source-manifest.json",
+    "check:cocos": "node scripts/check-cocos-modules.cjs && tsc -p cocos-client/tsconfig.check.json",
+    "prepare:test:cocos": "tsc -p cocos-client/tsconfig.test.json",
+    "cocos:build:web": "node scripts/build-cocos.cjs web-mobile",
+    "cocos:build:wechat": "node scripts/build-cocos.cjs wechatgame",
+    "cocos:build:android": "node scripts/build-cocos.cjs android",
+    "cocos:build:ios": "node scripts/build-cocos.cjs ios",
+    "review:model": "npm run prepare:test:cocos && node scripts/render-model-review.cjs && node scripts/render-dock.cjs",
+    "app:android": "python3 scripts/native-app.py android",
+    "app:ios": "python3 scripts/native-app.py ios"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "devDependencies": {
+    "@cocos/creator-types": "3.8.8",
+    "prettier": "3.6.2",
+    "typescript": "5.8.3"
+  }
+}

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>宠物打工日记 · 原型图</title
+  ><style>
+    body {
+      margin: 0;
+      background: #edf0e6;
+      color: #506447;
+      font-family: system-ui, sans-serif;
+    }
+    header {
+      max-width: 1180px;
+      margin: 35px auto;
+      padding: 0 25px;
+    }
+    h1 {
+      font-size: 25px;
+    }
+    p {
+      color: #859575;
+      line-height: 1.8;
+      font-size: 13px;
+    }
+    a {
+      color: #63844d;
+    }
+    img {
+      display: block;
+      width: 100%;
+      max-width: 1280px;
+      height: auto;
+      margin: 20px auto 55px;
+      border-radius: 15px;
+    }
+    nav {
+      display: flex;
+      gap: 20px;
+    }
+    footer {
+      padding: 25px;
+      text-align: center;
+      color: #98a386;
+      font-size: 11px;
+    }
+  </style>
+  <header>
+    <h1>宠物打工日记 · 页面原型与关键状态</h1>
+    <p>
+      八张中保真页面原型，对应 H5 v0.6 与 PID
+      V2.2。用于核对信息结构、交互和异常状态，不代表最终美术或实机截图。
+    </p>
+    <nav>
+      <a href="#board1">账号与场景</a><a href="#board2">装扮与存档</a
+      ><a href="#board3">宠物动作</a
+      ><a id="play" href="../../index.html">打开游戏</a>
+    </nav>
+  </header>
+  <img
+    id="board1"
+    src="account-and-world.svg"
+    alt="登录注册、云端庭院、室内生活原型图"
+  /><img
+    id="board2"
+    src="customization-and-save.svg"
+    alt="装扮、账号云存档、待确认操作原型图"
+  /><img
+    id="board3"
+    src="pet-actions.svg"
+    alt="跳跃、坐下、吃饭、洗澡、饮水互动面板与动作流程原型图"
+  />
+  <img
+    src="decor-consistency.svg"
+    alt="装扮卡片和场景共用模型材质的一致性原型图"
+  />
+  <footer>PID V2.3 · H5 v0.6 · 2026-12-16</footer>
+  <script>
+    if (/^https?:$/.test(location.protocol))
+      document.getElementById('play').href = '/';
+  </script>
+</html>

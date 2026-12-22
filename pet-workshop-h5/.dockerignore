@@ -1,0 +1,12 @@
+.local-data
+.local-backups
+*.sqlite*
+.env
+node_modules
+.git
+
+
+artifacts/
+.local-build/
+mobile/Resources/
+mobile/*.xcodeproj/

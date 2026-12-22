@@ -1,0 +1,28 @@
+{
+  "name": "pet-workshop-h5",
+  "version": "0.10.0",
+  "private": true,
+  "description": "Little Paw Days for H5, WeChat Mini Game, Android and iOS",
+  "scripts": {
+    "start": "node server/start.cjs",
+    "check:ts": "tsc -p tsconfig.json --noEmit && tsc -p minigame/tsconfig.json --noEmit",
+    "build": "npm run check:ts && tsc -p tsconfig.json && python3 build.py",
+    "build:minigame": "tsc -p minigame/tsconfig.json && node scripts/build-minigame.cjs",
+    "build:all": "npm run build && npm run build:minigame",
+    "test": "node --test tests/*.test.cjs",
+    "test:http": "node scripts/check-http.cjs",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "build:android": "npm run build && python3 mobile/build.py android",
+    "build:ios": "npm run build && python3 mobile/build.py iphoneos",
+    "build:simulator": "npm run build && python3 mobile/build.py iphonesimulator",
+    "build:mobile": "npm run build && python3 mobile/build.py android && python3 mobile/build.py iphoneos"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "devDependencies": {
+    "prettier": "3.6.2",
+    "typescript": "5.8.3"
+  }
+}

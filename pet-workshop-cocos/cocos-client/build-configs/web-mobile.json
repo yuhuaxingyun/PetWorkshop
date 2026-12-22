@@ -1,0 +1,17 @@
+{
+  "name": "LittlePawDays",
+  "platform": "web-mobile",
+  "buildPath": "project://build",
+  "outputName": "web-mobile",
+  "startScene": "9f6d99d4-bf9f-50a6-a6c0-6c400c39abe8",
+  "scenes": [
+    {
+      "url": "db://assets/scenes/Main.scene",
+      "uuid": "9f6d99d4-bf9f-50a6-a6c0-6c400c39abe8"
+    }
+  ],
+  "debug": true,
+  "md5Cache": true,
+  "mainBundleCompressionType": "merge_dep",
+  "packages": {}
+}
