@@ -754,12 +754,20 @@ a {
   opacity: 1;
   transform: translate(-50%, 0);
 }
+html:has(dialog[open]),
+body:has(dialog[open]) {
+  overflow: hidden;
+}
 dialog {
   border: 1px solid #e7e5d9;
   border-radius: 20px;
   padding: 28px;
   max-width: 380px;
   width: calc(100% - 36px);
+  max-height: calc(100svh - 32px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  margin: auto;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   color: var(--ink);
   background: var(--cream);
   box-shadow: 0 25px 100px #28302130;
@@ -783,6 +791,7 @@ dialog input {
   border: 1px solid #dfe1d2;
   border-radius: 10px;
   padding: 12px;
+  font-size: 16px;
   color: var(--ink);
   margin-bottom: 20px;
 }
@@ -1113,7 +1122,7 @@ body {
 .layout {
   display: block;
   max-width: 480px;
-  min-height: 100dvh;
+  min-height: 100svh;
   background: #fff9e9;
   box-shadow: 0 0 90px #466c4925;
   position: relative;
@@ -1127,13 +1136,14 @@ body {
   padding: 0;
 }
 .topbar {
-  height: 66px;
-  padding: 14px 19px;
+  min-height: calc(58px + env(safe-area-inset-top));
+  height: auto;
+  padding: calc(12px + env(safe-area-inset-top)) 19px 10px;
   margin: 0;
   position: absolute;
   inset: 0 0 auto;
   z-index: 8;
-  background: linear-gradient(#effbffe0, #effbff00);
+  background: linear-gradient(#effbffe8 0%, #effbffe0 65%, #effbff00 100%);
   align-items: center;
 }
 .breadcrumb {
@@ -1163,7 +1173,7 @@ body {
   font-size: 10px;
 }
 .view {
-  min-height: 100dvh;
+  min-height: 100svh;
 }
 .scene-card {
   border: 0;
@@ -1171,7 +1181,7 @@ body {
   background: #b9de9a;
   overflow: hidden;
   isolation: isolate;
-  min-height: 100dvh;
+  min-height: 100svh;
 }
 .bakery {
   width: 100%;
@@ -1182,7 +1192,7 @@ body {
 }
 .scene-label {
   left: 17px;
-  top: 78px;
+  top: calc(78px + env(safe-area-inset-top));
   padding: 8px 11px;
   background: #fffdf1de;
   border: 2px solid #fff9;
@@ -1197,7 +1207,7 @@ body {
 .garden-day {
   position: absolute;
   right: 20px;
-  top: 84px;
+  top: calc(84px + env(safe-area-inset-top));
   font-size: 10px;
   color: #6e8d58;
   z-index: 3;
@@ -1210,7 +1220,7 @@ body {
 .profile-strip {
   position: absolute;
   left: 18px;
-  top: 127px;
+  top: calc(127px + env(safe-area-inset-top));
   z-index: 3;
   display: flex;
   align-items: center;
@@ -1564,8 +1574,12 @@ body {
   padding: 0 0 0 15px;
 }
 .game-backbar {
-  height: 65px;
-  padding: 18px 16px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  min-height: calc(56px + env(safe-area-inset-top));
+  height: auto;
+  padding: calc(14px + env(safe-area-inset-top)) 16px 14px;
   display: flex;
   align-items: center;
   gap: 15px;
@@ -1602,7 +1616,7 @@ body {
   font-size: 28px;
 }
 .collection-grid {
-  padding: 0 16px 28px;
+  padding: 0 16px calc(28px + env(safe-area-inset-bottom));
   grid-template-columns: 1fr 1fr;
   gap: 12px;
 }
@@ -1637,7 +1651,7 @@ body {
   font-size: 9px;
 }
 .diary-list {
-  padding: 0 16px 30px;
+  padding: 0 16px calc(30px + env(safe-area-inset-bottom));
   grid-template-columns: 1fr;
 }
 .diary-art {
@@ -1647,7 +1661,7 @@ body {
   font-size: 18px;
 }
 .settings {
-  margin: 0 16px 25px;
+  margin: 0 16px calc(25px + env(safe-area-inset-bottom));
   padding: 20px;
 }
 .settings-row {
@@ -1673,7 +1687,7 @@ body {
   font-size: 30px;
 }
 .toast {
-  bottom: 30px;
+  bottom: calc(30px + env(safe-area-inset-bottom));
   max-width: min(90vw, 420px);
   font-size: 12px;
   background: #4a6539ed;
@@ -1776,10 +1790,10 @@ body.subpage .topbar {
     max-width: 480px;
   }
   .scene-card {
-    min-height: max(100dvh, 690px);
+    min-height: max(100svh, 690px);
   }
   .bakery {
-    height: max(100dvh, 690px);
+    height: max(100svh, 690px);
     width: 100%;
     aspect-ratio: auto;
     object-fit: cover;
@@ -1794,7 +1808,7 @@ body.subpage .topbar {
     bottom: calc(5px + env(safe-area-inset-bottom));
   }
   .topbar {
-    padding-top: max(14px, env(safe-area-inset-top));
+    padding: calc(10px + env(safe-area-inset-top)) 14px 10px;
   }
   .main {
     padding: 0;
@@ -2098,7 +2112,7 @@ body.subpage .topbar {
 }
 .decor-drawer .collection-grid {
   grid-template-columns: repeat(3, 1fr);
-  padding: 0 13px 18px;
+  padding: 0 13px calc(18px + env(safe-area-inset-bottom));
   gap: 9px;
 }
 .decor-drawer .item-card {
@@ -2183,7 +2197,7 @@ body.decorating .world-status {
 }
 .cloud-statusbar {
   position: absolute;
-  top: 114px;
+  top: calc(114px + env(safe-area-inset-top));
   left: 18px;
   right: 75px;
   z-index: 6;
@@ -2209,7 +2223,7 @@ body.decorating .world-status {
   font-size: 9px;
 }
 .profile-strip {
-  top: 137px;
+  top: calc(137px + env(safe-area-inset-top));
 }
 .account-panel {
   padding-bottom: 22px;
@@ -2426,7 +2440,7 @@ dialog input {
   height: auto;
 }
 .illustrated .bottom-actions {
-  bottom: max(22px, env(safe-area-inset-bottom));
+  bottom: max(22px, calc(12px + env(safe-area-inset-bottom)));
   padding: 0 3px 8px;
   gap: 0;
   grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -2522,7 +2536,7 @@ dialog input {
 .illustrated.has-3d .garden-shortcuts {
   display: flex;
   gap: 8px;
-  top: 129px;
+  top: calc(129px + env(safe-area-inset-top));
   right: 12px;
 }
 .illustrated.has-3d .garden-shortcuts [data-go='room'],
@@ -2531,7 +2545,7 @@ dialog input {
   display: none;
 }
 .illustrated.has-3d .profile-strip {
-  top: 130px;
+  top: calc(130px + env(safe-area-inset-top));
   left: 12px;
 }
 .illustrated.has-3d .garden-day,
@@ -2546,15 +2560,15 @@ dialog input {
   text-shadow: none;
 }
 .illustrated.has-3d .garden-day {
-  top: 75px;
+  top: calc(75px + env(safe-area-inset-top));
   right: 12px;
 }
 .illustrated.has-3d .cloud-statusbar {
-  top: 104px;
+  top: calc(104px + env(safe-area-inset-top));
   left: 14px;
 }
 .illustrated.has-3d .scene-label {
-  top: 67px;
+  top: calc(67px + env(safe-area-inset-top));
   left: 12px;
 }
 .illustrated.has-3d .garden-side,
@@ -2562,7 +2576,7 @@ dialog input {
 .illustrated.has-3d .house-entrance,
 .illustrated.has-3d .world-tools {
   top: auto;
-  bottom: 137px;
+  bottom: calc(137px + env(safe-area-inset-bottom));
   left: auto;
 }
 .illustrated.has-3d .garden-side {
@@ -2610,7 +2624,7 @@ dialog input {
   max-width: calc(100% - 240px);
   white-space: normal;
   text-align: center;
-  bottom: 149px;
+  bottom: calc(149px + env(safe-area-inset-bottom));
   padding: 7px;
 }
 body.decorating .illustrated.has-3d .world-status {

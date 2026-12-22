@@ -363,7 +363,9 @@
         setTab('login');
         $('#auth-error').textContent = '';
         $('#account-dialog').showModal();
-        $('#auth-username').focus();
+        if (window.matchMedia?.('(pointer: fine)').matches) {
+            $('#auth-username').focus();
+        }
     }
     function setTab(tab) {
         authTab = tab;

@@ -9,6 +9,10 @@ final class GameController: UIViewController, WKNavigationDelegate {
     private var usingFallback = false
     private var retryCount = 0
 
+    override var preferredStatusBarStyle: UIStatusBarStyle {
+        .darkContent
+    }
+
     override func viewDidLoad() {
         super.viewDidLoad()
         view.backgroundColor = UIColor(red: 245.0 / 255.0, green: 243.0 / 255.0, blue: 232.0 / 255.0, alpha: 1.0)
@@ -19,6 +23,9 @@ final class GameController: UIViewController, WKNavigationDelegate {
         let game = WKWebView(frame: view.bounds, configuration: config)
         game.navigationDelegate = self
         game.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+        game.isOpaque = false
+        game.backgroundColor = .clear
+        game.scrollView.backgroundColor = .clear
         game.scrollView.contentInsetAdjustmentBehavior = .never
         game.scrollView.bounces = false
         view.addSubview(game)

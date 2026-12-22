@@ -418,7 +418,9 @@
     setTab('login');
     $('#auth-error').textContent = '';
     $<HTMLDialogElement>('#account-dialog').showModal();
-    $<HTMLInputElement>('#auth-username').focus();
+    if (window.matchMedia?.('(pointer: fine)').matches) {
+      $<HTMLInputElement>('#auth-username').focus();
+    }
   }
 
   function setTab(tab: 'login' | 'register'): void {
