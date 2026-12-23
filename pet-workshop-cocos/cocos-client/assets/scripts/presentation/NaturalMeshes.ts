@@ -205,45 +205,37 @@ function cottageMeshes() {
     ear = new Geometry(),
     pantiles = new Geometry(),
     fern = new Geometry();
+  // High-resolution silky-smooth ellipsoid without spiky protruding fins.
   const latitude = (a: number) =>
     Array.from(
-      { length: 24 },
+      { length: 36 },
       (_, i): Point => [
-        cos(a) * cos((tau * i) / 24),
+        cos(a) * cos((tau * i) / 36),
         sin(a),
-        cos(a) * sin((tau * i) / 24),
+        cos(a) * sin((tau * i) / 36),
       ],
     );
-  for (let i = 0; i < 16; i++)
+  for (let i = 0; i < 24; i++)
     plume.strip(
-      latitude(((i - 8) * Math.PI) / 16),
-      latitude(((i - 7) * Math.PI) / 16),
+      latitude(((i - 12) * Math.PI) / 24),
+      latitude(((i - 11) * Math.PI) / 24),
     );
   plume.normals = plume.positions.slice();
-  for (let i = 0; i < 490; i++) {
-    const y = (i + 0.5) / 245 - 1,
-      r = Math.sqrt(1 - y * y),
-      t = i * 2.39996;
-    const dir: Point = [r * cos(t), y, r * sin(t)];
-    const p: Point = [r * cos(t), y, r * sin(t)];
-    const w: Point = [-0.055 * sin(t), 0, 0.055 * cos(t)];
-    const end = offset(
-      offset(p, dir, 0.036 + 0.029 * sin(i * 21)),
-      [0, -0.15, -0.08],
-    );
-    plume.positions.push(...offset(p, w), ...offset(p, w, -1), ...end);
-    plume.normals.push(...dir, ...dir, ...dir);
-  }
-  const ring = (h: number) =>
-    Array.from(
-      { length: 16 },
+  // Sculpted, smoothly shaded feline ear with rounded apex.
+  const earRing = (h: number) => {
+    const r = Math.pow(Math.max(0.002, 1 - h), 0.72);
+    const arch = Math.sin(h * Math.PI) * 0.08;
+    return Array.from(
+      { length: 24 },
       (_, i): Point => [
-        (1 - h) * cos((tau * i) / 16),
+        r * cos((tau * i) / 24),
         h,
-        (1 - h) * sin((tau * i) / 16),
+        r * 0.78 * sin((tau * i) / 24) - arch,
       ],
     );
-  ear.strip(ring(0), ring(1));
+  };
+  for (let i = 0; i < 10; i++) ear.strip(earRing(i / 10), earRing((i + 1) / 10));
+  smoothSurface(ear);
   // Individual arched clay channels with overlapping lower lips.
   for (let row = 0; row < 8; row++)
     for (let col = 0; col < 16; col++) {
@@ -299,28 +291,35 @@ function cottageMeshes() {
   }
 
   const brush = new Geometry();
+  // Sleek, silky-smooth tapered cat tail curving gracefully backward and upward.
   const curve = (t: number): Point => [
-    1.034 * t * t * (3 - 2 * t),
-    -0.16 * Math.sin(t * Math.PI) + 0.14 * t ** 5,
-    -0.57 * Math.sin(t * Math.PI * 1.25),
+    0.075 * Math.sin(t * Math.PI * 1.1),
+    0.44 * t * t + 0.16 * Math.sin(t * Math.PI * 0.85),
+    -0.88 * t + 0.09 * t * t * t,
   ];
   let previous: Point[] = [];
-  for (let i = 0; i <= 36; i++) {
-    const t = i / 36;
-    const tangent = offset(curve(t + 0.001), curve(t - 0.001), -1);
+  for (let i = 0; i <= 40; i++) {
+    const t = i / 40;
+    const c = curve(t);
+    const tangent = offset(
+      curve(Math.min(1, t + 0.002)),
+      curve(Math.max(0, t - 0.002)),
+      -1,
+    );
     const cross = perpendicular(tangent, [0, 1, 0]),
       other = perpendicular(cross, tangent);
-    const r =
-      0.158 *
-      Math.min(1, Math.sqrt((1 - t) * 8)) *
-      (0.77 + 0.3 * Math.sin(Math.PI * t));
-    const points = Array.from({ length: 20 }, (_, j) => {
-      const a = (j * tau) / 20;
-      return offset(offset(curve(t), cross, r * cos(a)), other, r * sin(a));
+    const tipRound = Math.sqrt(
+      Math.max(0.003, 1 - Math.pow(Math.max(0, (t - 0.86) / 0.14), 2)),
+    );
+    const r = (0.068 + 0.015 * Math.sin(t * Math.PI * 0.82)) * tipRound;
+    const points = Array.from({ length: 24 }, (_, j) => {
+      const a = (j * tau) / 24;
+      return offset(offset(c, cross, r * cos(a)), other, r * sin(a));
     });
     if (i) brush.strip(previous, points);
     previous = points;
   }
+  smoothSurface(brush);
   return { ear, plume, pantiles, fern, brush };
 }
 

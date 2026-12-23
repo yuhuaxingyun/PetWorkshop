@@ -421,6 +421,6 @@ export function furnishRoom(parts: ArtPiece[], ids: string[], make: Model) {
       'back',
     );
   }
-  put('bbb7ab', [-2.26, 0.044, 2.57], [1.517, 0.021, 1.18], 'travertine');
+  put('bbb7ab', [-2.26, 0.044, 2.57], [1.66, 0.021, 1.52], 'travertine');
   put('995e36', [0, 0.05, 3.13], [1.58, 0.067, 0.35]);
 }

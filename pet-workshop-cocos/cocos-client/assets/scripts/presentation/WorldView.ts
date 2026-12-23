@@ -138,23 +138,23 @@ export class WorldView {
     parent.addChild(lightNode);
     lightNode.setRotationFromEuler(-52, -38, 0);
     const light = lightNode.addComponent(DirectionalLight);
-    light.color = new Color(255, 251, 244, 255);
-    light.illuminance = 43000;
+    light.color = new Color(255, 248, 234, 255);
+    light.illuminance = 36000;
     this.sun = light;
     const globals = parent.scene?.globals;
     if (globals) {
-      globals.ambient.skyColor = new Vec4(0.85, 0.9, 1, 1);
-      globals.ambient.skyIllum = 14500;
-      globals.ambient.groundAlbedo = new Vec4(0.28, 0.25, 0.22, 1);
-      // Creator 3.8 ShadowMap = 1. One light and a 1024 atlas keep cost bounded.
+      globals.ambient.skyColor = new Vec4(0.62, 0.72, 0.82, 1);
+      globals.ambient.skyIllum = 7500;
+      globals.ambient.groundAlbedo = new Vec4(0.26, 0.24, 0.18, 1);
+      // Creator 3.8 ShadowMap = 1. Crisp 2048 soft-PCF shadows prevent blotches on flat surfaces.
       globals.shadows.type = 1;
-      globals.shadows.shadowMapSize = 1024;
+      globals.shadows.shadowMapSize = 2048;
       globals.shadows.enabled = true;
       light.shadowEnabled = true;
-      light.shadowPcf = 1;
-      light.shadowBias = 0.003;
-      light.shadowNormalBias = 0.025;
-      light.shadowDistance = 45;
+      light.shadowPcf = 2;
+      light.shadowBias = 0.0008;
+      light.shadowNormalBias = 0.045;
+      light.shadowDistance = 26;
       light.csmLevel = 1;
     }
     this.updateCamera();
@@ -388,31 +388,58 @@ export class WorldView {
     const inside = frame.zone === 'inside';
     this.sun.illuminance = dusk
       ? inside
-        ? 17000
-        : 25000
+        ? 16000
+        : 21000
       : inside
-        ? 31000
-        : 52000;
+        ? 28000
+        : 38000;
     this.sun.color = dusk
-      ? new Color(255, 222, 194, 255)
-      : new Color(255, 251, 244, 255);
+      ? new Color(255, 218, 186, 255)
+      : new Color(255, 248, 234, 255);
     this.camera.clearColor = dusk
       ? new Color(137, 143, 153, 255)
-      : new Color(219, 222, 211, 255);
+      : new Color(204, 234, 246, 255);
   }
   private texture(kind: string): Texture2D {
     let texture = this.textures.get(kind);
     if (!texture) {
+      const size = textureSize(kind);
+      const levels = Math.max(1, Math.round(Math.log2(size)) + 1);
       texture = new Texture2D();
       texture.reset({
-        width: textureSize(kind),
-        height: textureSize(kind),
+        width: size,
+        height: size,
         format: Texture2D.PixelFormat.RGBA8888,
-        mipmapLevel: 1,
+        mipmapLevel: levels,
       });
       texture.setFilters(Texture2D.Filter.LINEAR, Texture2D.Filter.LINEAR);
+      texture.setMipFilter(Texture2D.Filter.LINEAR);
       texture.setWrapMode(Texture2D.WrapMode.REPEAT, Texture2D.WrapMode.REPEAT);
-      texture.uploadData(surfacePixels(kind));
+      let mip = surfacePixels(kind, size);
+      let mipSize = size;
+      texture.uploadData(mip, 0);
+      for (let level = 1; level < levels; level++) {
+        const nextSize = Math.max(1, mipSize >> 1);
+        const next = new Uint8Array(nextSize * nextSize * 4);
+        for (let y = 0; y < nextSize; y++) {
+          for (let x = 0; x < nextSize; x++) {
+            const i00 = ((y * 2) * mipSize + x * 2) * 4;
+            const i10 = ((y * 2) * mipSize + Math.min(mipSize - 1, x * 2 + 1)) * 4;
+            const i01 = (Math.min(mipSize - 1, y * 2 + 1) * mipSize + x * 2) * 4;
+            const i11 =
+              (Math.min(mipSize - 1, y * 2 + 1) * mipSize +
+                Math.min(mipSize - 1, x * 2 + 1)) *
+              4;
+            const dst = (y * nextSize + x) * 4;
+            for (let c = 0; c < 4; c++) {
+              next[dst + c] = (mip[i00 + c] + mip[i10 + c] + mip[i01 + c] + mip[i11 + c] + 2) >> 2;
+            }
+          }
+        }
+        texture.uploadData(next, level);
+        mip = next;
+        mipSize = nextSize;
+      }
       this.textures.set(kind, texture);
     }
     return texture;
@@ -441,26 +468,50 @@ export class WorldView {
       });
       if (!result.passes || result.passes.length === 0)
         throw new Error('场景材质尚未就绪，请等待资源导入完成后重新预览');
-      result.setProperty(
-        piece.flat ? 'mainColor' : 'albedo',
-        Color.fromHEX(new Color(), '#' + piece.c),
-      );
+      const baseColor = Color.fromHEX(new Color(), '#' + piece.c);
+      if (!piece.flat) {
+        // Compensate Cocos PBR + ACES tone-mapping desaturation so yard colors match H5.
+        const avg = (baseColor.r + baseColor.g + baseColor.b) / 3;
+        const sat = 1.24;
+        const gain = 0.91;
+        baseColor.r = Math.max(0, Math.min(255, Math.round((avg + (baseColor.r - avg) * sat) * gain)));
+        baseColor.g = Math.max(0, Math.min(255, Math.round((avg + (baseColor.g - avg) * sat) * gain)));
+        baseColor.b = Math.max(0, Math.min(255, Math.round((avg + (baseColor.b - avg) * sat) * gain)));
+      }
+      result.setProperty(piece.flat ? 'mainColor' : 'albedo', baseColor);
       if (piece.flat && texture === 'view')
         result.setProperty('mainTexture', this.texture(texture));
       if (!piece.flat) {
         result.setProperty('albedoMap', this.texture(texture));
-        result.setProperty(
-          'roughness',
-          piece.surface === 3
-            ? 0.25
-            : piece.surface === 4
-              ? 0.3
-              : texture === 'walnut' ||
-                  texture === 'boards' ||
-                  texture === 'roomFloor'
-                ? 0.48
-                : 0.85,
-        );
+        const roughness =
+          texture === 'water' || texture === 'spring' || texture === 'glass'
+            ? 0.14
+            : piece.surface === 3 ||
+                texture === 'glaze' ||
+                texture === 'porcelain'
+              ? 0.22
+              : piece.surface === 4
+                ? 0.28
+                : texture === 'walnut' ||
+                    texture === 'boards' ||
+                    texture === 'roomFloor' ||
+                    texture === 'beech'
+                  ? 0.46
+                  : texture === 'fur'
+                    ? 0.62
+                    : texture === 'wood'
+                      ? 0.66
+                    : texture === 'stone' ||
+                        texture === 'travertine' ||
+                        texture === 'roof'
+                      ? 0.76
+                      : texture === 'plaster' ||
+                          texture === 'linen' ||
+                          texture === 'weave' ||
+                          texture === 'ikat'
+                        ? 0.85
+                        : 0.92;
+        result.setProperty('roughness', roughness);
         result.setProperty('metallic', piece.surface === 4 ? 0.65 : 0);
       }
       this.materials.set(key, result);

@@ -186,7 +186,7 @@ export function createWorld() {
     const stations = CARE_STATIONS[zone];
     const tub = stations.bath,
       water = stations.drink;
-    if (Math.abs(x - tub.x) < 0.72 && Math.abs(z - (tub.z + 0.65)) < 0.57)
+    if (Math.abs(x - tub.x) < 0.86 && Math.abs(z - (tub.z + 0.65)) < 0.57)
       return false;
     if (
       x > stations.eat.x - 0.54 &&
@@ -477,8 +477,8 @@ export function createWorld() {
   function makeSphere() {
     let p = [],
       n = [],
-      cols = 16,
-      rows = 10;
+      cols = 24,
+      rows = 16;
     function pt(i, j) {
       let a = (i / cols) * Math.PI * 2,
         b = (j / rows) * Math.PI;
@@ -768,6 +768,7 @@ export function createWorld() {
       box('b49467', [x, 0.37, z], [0.12, 0.74, 0.12]);
   box('d2b78a', [-1.7, 0.77, -1.6], [2.65, 0.18, 1.0]);
   box('e8d5ac', [-1.7, 0.87, -1.6], [2.75, 0.07, 1.08]);
+  for (const part of statics.slice(benchStart)) part.surface = 1;
   for (let i = 0; i < 3; i++) {
     ball('dba15d', [-2.7 + i * 0.43, 1.04, -1.77], [0.19, 0.13, 0.22]);
     box(
@@ -777,7 +778,29 @@ export function createWorld() {
       [0, 0.2, 0],
     );
   }
-  cyl('efe9cf', [-0.82, 1.06, -1.77], [0.15, 0.35, 0.15]);
+  // 2-tier traditional bamboo steamer with woven lid, hoops and handle.
+  const steamerStart = statics.length;
+  cyl('d6b47c', [-0.82, 0.985, -1.77], [0.225, 0.16, 0.225]);
+  cyl('a97e48', [-0.82, 0.922, -1.77], [0.236, 0.026, 0.236]);
+  cyl('9d713d', [-0.82, 1.062, -1.77], [0.238, 0.028, 0.238]);
+  cyl('dfc089', [-0.82, 1.145, -1.77], [0.225, 0.16, 0.225]);
+  cyl('a97e48', [-0.82, 1.218, -1.77], [0.238, 0.028, 0.238]);
+  cyl('c89f63', [-0.82, 1.248, -1.77], [0.244, 0.042, 0.244]);
+  ball('e2c58e', [-0.82, 1.262, -1.77], [0.222, 0.055, 0.222]);
+  for (const s of [-1, 1])
+    cyl('8f6234', [-0.82 + s * 0.068, 1.318, -1.77], [0.016, 0.05, 0.016]);
+  box('9d713d', [-0.82, 1.342, -1.77], [0.155, 0.022, 0.028]);
+  for (let i = 0; i < 4; i++) {
+    const a = (i * Math.PI) / 2;
+    box(
+      '9a6e3c',
+      [-0.82 + Math.cos(a) * 0.232, 1.07, -1.77 + Math.sin(a) * 0.232],
+      [0.018, 0.31, 0.018],
+    );
+  }
+  for (const part of statics.slice(steamerStart)) {
+    part.surface = part.shape === 'ball' ? 2 : 1;
+  }
   const benchParts = statics.slice(benchStart);
   for (let i = 0; i < 27; i++) {
     let a = i * 2.399,
@@ -953,96 +976,184 @@ export function createWorld() {
   function cat(t) {
     const { mode, modeTime, timer, walkPhase } = brain;
     const ids = effectivePlaced();
-    const coat = ids.includes('coat_gray') ? 'a1a7af' : 'f6f3eb';
-    const bib = ids.includes('coat_gray') ? 'c5c9cc' : 'fffdf8';
+    const isTabby = ids.includes('coat_gray');
+    // Default: creamy-white longhair (photo 2); coat_gray: brown-gray tabby & white (photo 1).
+    const coat = isTabby ? '786f66' : 'f6efe3';
+    const bib = isTabby ? 'f9f7f2' : 'fffdf9';
+    const shadeCoat = isTabby ? '554e47' : 'ead9c3';
+    const irisColor = isTabby ? 'b7a56a' : 'd7aa50';
     const blend = (kind, duration) =>
       mode === kind ? clamp(Math.min(modeTime, timer) / duration, 0, 1) : 0;
     const sit = blend('sit', 0.42),
       bath = blend('bath', 0.56);
     const eat = Math.max(blend('eat', 0.4), blend('drink', 0.4));
     const work = mode === 'work' ? 1 : 0;
-    const stride = mode === 'walk' ? Math.sin(walkPhase) : 0;
+    const walking = mode === 'walk' ? 1 : 0;
+    const stride = walking ? Math.sin(walkPhase) : 0;
+    const stepLift = walking ? Math.abs(Math.sin(walkPhase)) : 0;
     const leap =
       mode === 'jump'
         ? Math.max(0, Math.sin((modeTime * Math.PI * 4) / 2.4))
         : 0;
     const play = mode === 'play' ? Math.max(0, Math.sin(t * 7)) : 0;
+    const breath = Math.sin(t * 2.6);
+    const sway = walking
+      ? Math.cos(walkPhase) * 0.045
+      : Math.sin(t * 1.35) * 0.016 * (1 - sit) * (1 - bath);
+    const bodyRoll = walking
+      ? Math.sin(walkPhase) * 0.055
+      : Math.sin(t * 1.35) * 0.022 * (1 - bath) +
+        work * Math.sin(t * 9) * 0.035 +
+        play * Math.sin(t * 7) * 0.06;
+    const bodyPitch =
+      leap * 0.14 - play * 0.08 + walking * Math.cos(walkPhase * 2) * 0.024;
     const size = 0.83 - 0.2 * bath;
     const base = transform(
       [
-        brain.x,
-        0.02 + leap * 0.68 + play * 0.23 + bath * 0.145,
-        brain.z + 0.65 * bath,
+        brain.x + sway * Math.cos(brain.yaw),
+        0.02 + leap * 0.68 + play * 0.23 + bath * 0.145 + stepLift * 0.032,
+        brain.z + 0.65 * bath - sway * Math.sin(brain.yaw),
       ],
       [size, size, size],
-      [0, brain.yaw, 0],
+      [bodyPitch, brain.yaw, bodyRoll],
     );
-    const part = (shape, c, p, s, r = [0, 0, 0], parent = base) => {
+    const part = (
+      shape,
+      c,
+      p,
+      s,
+      r = [0, 0, 0],
+      parent = base,
+      furry = false,
+      glossy = false,
+    ) => {
       const piece = item(shape, c, p, s, r);
       piece.group = 'companion';
-      if (shape === 'plume' || shape === 'brush') piece.texture = 'fur';
+      if (glossy) {
+        piece.surface = 3;
+        piece.texture = 'glaze';
+      } else if (furry || shape === 'plume' || shape === 'brush') {
+        piece.texture = 'fur';
+      }
       draw(piece, parent);
     };
     const rise = sit * 0.29 + work * 0.44 - eat * 0.26;
     const chest =
-      0.76 + rise + 0.016 * Math.sin(t * 2.7) + 0.04 * Math.abs(stride);
-    const hip = 0.7 - 0.33 * sit;
+      0.76 + rise + 0.02 * breath + 0.045 * stepLift + play * 0.04;
+    const hip =
+      0.7 -
+      0.33 * sit +
+      0.012 * Math.sin(t * 2.6 - 0.5) +
+      0.025 * stepLift;
     const front = 0.42 - 0.27 * sit;
     const pitch = -Math.atan2(chest - hip, front + 0.44);
+    // Sleek, graceful feline torso & subtle dorsal shading
     part(
       'plume',
       coat,
       [0, (chest + hip) / 2, (front - 0.44) / 2],
-      [0.35, 0.39, 0.49 + Math.hypot(chest - hip, front + 0.44) * 0.3],
-      [pitch, 0, 0],
+      [0.245, 0.265, 0.46 + Math.hypot(chest - hip, front + 0.44) * 0.28],
+      [pitch, walking * Math.cos(walkPhase) * 0.05, 0],
     );
-    part('plume', bib, [0, chest, front], [0.35, 0.465, 0.38], [0.23, 0, 0]);
+    part(
+      'plume',
+      shadeCoat,
+      [0, (chest + hip) / 2 + 0.115, (front - 0.44) / 2 - 0.03],
+      [0.185, 0.165, 0.38],
+      [pitch, walking * Math.cos(walkPhase) * 0.04, 0],
+    );
+    // Refined soft snowy chest bib
+    part(
+      'plume',
+      bib,
+      [0, chest - 0.03, front + 0.02],
+      [0.215 + 0.005 * breath, 0.275 + 0.006 * breath, 0.22],
+      [0.22, 0, 0],
+    );
     for (const side of [-1, 1]) {
+      part(
+        'plume',
+        bib,
+        [side * 0.095, chest - 0.065, front + 0.115],
+        [0.11, 0.155, 0.135],
+        [0.24, side * 0.16, -side * 0.1],
+      );
       const swing = side * stride;
-      const hindZ = -0.43 + 0.46 * sit + 0.2 * swing;
-      const foreZ = front + 0.08 - 0.19 * swing + 0.37 * work;
-      const rear = 0.093 + 0.13 * Math.max(0, swing) + 0.16 * leap;
+      const hindZ = -0.43 + 0.46 * sit + 0.22 * swing;
+      const foreZ =
+        front +
+        0.08 -
+        0.21 * swing +
+        0.37 * work +
+        play * 0.14 * Math.max(0, Math.sin(t * 8 + side * 1.6));
+      const rear =
+        0.082 +
+        0.155 * Math.max(0, swing) +
+        0.16 * leap +
+        bath * 0.018 * Math.sin(t * 5.5 + side * 1.5);
       const paw =
-        0.093 +
-        0.13 * Math.max(0, -swing) +
-        work * (0.99 + 0.072 * Math.sin(t * 9 + side)) +
-        0.22 * play +
-        0.12 * leap;
+        0.082 +
+        0.155 * Math.max(0, -swing) +
+        work * (0.99 + 0.075 * Math.sin(t * 9 + side)) +
+        play * (0.2 + 0.15 * Math.max(0, Math.sin(t * 8 + side * 1.6))) +
+        0.12 * leap +
+        bath * 0.022 * Math.sin(t * 6.2 - side * 1.5);
       part(
         'plume',
         coat,
-        [side * 0.218, hip - 0.067, -0.405 + 0.13 * sit],
-        [0.215, 0.31, 0.294],
-        [-0.37, 0, 0],
+        [side * 0.155, hip - 0.06, -0.39 + 0.12 * sit],
+        [0.145, 0.235, 0.21],
+        [-0.35 + 0.12 * swing, 0, 0],
       );
       part(
         'ball',
         coat,
-        [side * 0.23, (hip + rear) / 2, (-0.42 + hindZ) / 2],
-        [0.116, (hip - rear) * 0.56 + 0.06, 0.13],
-        [-0.35 * sit - 0.24 * swing, 0, 0],
+        [side * 0.16, (hip + rear) / 2, (-0.42 + hindZ) / 2],
+        [0.078, (hip - rear) * 0.56 + 0.05, 0.088],
+        [-0.35 * sit - 0.26 * swing, 0, 0],
+        base,
+        true,
       );
       part(
         'ball',
         bib,
-        [side * 0.23, rear, hindZ + 0.066],
-        [0.123, 0.102, 0.166],
+        [side * 0.16, rear, hindZ + 0.058],
+        [0.086, 0.07, 0.122],
+        [0, 0, 0],
+        base,
+        true,
       );
       const dz = foreZ - front,
         dy = chest - paw;
       part(
         'ball',
-        coat,
-        [side * 0.18, chest - dy / 2, front + dz / 2],
-        [0.108, Math.hypot(dy, dz) / 2 + 0.06, 0.119],
+        isTabby ? coat : bib,
+        [side * 0.125, chest - dy / 2, front + dz / 2],
+        [0.076, Math.hypot(dy, dz) / 2 + 0.05, 0.084],
         [-Math.atan2(dz, dy), 0, 0],
+        base,
+        true,
       );
+      // Dainty plush front paw with delicate toe contours
       part(
         'ball',
         bib,
-        [side * 0.18, paw, foreZ + 0.035],
-        [0.116, 0.098, 0.143],
+        [side * 0.125, paw, foreZ + 0.032],
+        [0.084, 0.068, 0.106],
+        [0, 0, 0],
+        base,
+        true,
       );
+      for (const toe of [-1, 0, 1])
+        part(
+          'ball',
+          bib,
+          [side * 0.125 + toe * 0.026, paw - 0.012, foreZ + 0.108 - Math.abs(toe) * 0.009],
+          [0.026, 0.026, 0.032],
+          [0, 0, 0],
+          base,
+          true,
+        );
     }
     const dip = mode === 'drink' ? 0.168 : 0.099;
     const floor = brain.zone === 'inside' ? 0.032 : 0;
@@ -1056,69 +1167,118 @@ export function createWorld() {
         ],
         [1, 1, 1],
         [
-          eat * (0.74 + 0.11 * Math.sin(t * 9)) - 0.095,
-          (1 - eat) * 0.13 * Math.sin(t * 1.1),
-          bath * 0.11 * Math.sin(t * 8),
+          eat * (0.74 + 0.12 * Math.sin(t * 9)) -
+            0.095 +
+            0.022 * breath -
+            play * 0.08 +
+            work * 0.06 * Math.sin(t * 9),
+          (1 - eat) * (0.18 * Math.sin(t * 0.95) + 0.07 * Math.sin(t * 2.1)) +
+            play * 0.16 * Math.sin(t * 5.2) +
+            walking * 0.06 * Math.cos(walkPhase),
+          bath * 0.13 * Math.sin(t * 7.5) +
+            (1 - eat) * (1 - bath) * 0.085 * Math.sin(t * 0.72 + 0.6) +
+            play * 0.1 * Math.sin(t * 6.5),
         ],
       ),
     );
-    const face = (shape, c, p, s, r) => part(shape, c, p, s, r, head);
-    face('plume', coat, [0, 0, 0], [0.371, 0.326, 0.33]);
+    const face = (
+      shape,
+      c,
+      p,
+      s,
+      r = [0, 0, 0],
+      furry = false,
+      glossy = false,
+    ) => part(shape, c, p, s, r, head, furry, glossy);
+    // Delicate sculpted feline head, soft cheeks & nose bridge
+    face('plume', coat, [0, 0.015, 0], [0.295, 0.262, 0.272], [0, 0, 0], true);
+    face('ball', bib, [0, -0.024, 0.238], [0.05, 0.058, 0.082], [0.16, 0, 0], true);
+    face('ball', bib, [0, -0.142, 0.26], [0.064, 0.042, 0.056], [0, 0, 0], true);
     const blink = Math.max(0.06, Math.min(1, Math.abs((t % 4) - 3.8) * 13));
+    const earPerk = (play + leap) * 0.12 - sit * 0.06 - eat * 0.08;
     for (const side of [-1, 1]) {
+      // Softly blended cheeks
+      face(
+        'plume',
+        coat,
+        [side * 0.142, -0.055, 0.128],
+        [0.125, 0.11, 0.12],
+        [0, side * 0.22, 0],
+        true,
+      );
+      const twitch =
+        Math.pow(Math.max(0, Math.sin(t * 1.85 + side * 2.3)), 18) * 0.32;
+      const earRot = [
+        earPerk + twitch * 0.5,
+        side * twitch * 0.4,
+        -side * (0.2 + twitch * 0.65 - earPerk * 0.4),
+      ];
       face(
         'ear',
         coat,
-        [side * 0.215, 0.174, -0.016],
-        [0.16, 0.318, 0.114],
-        [0, 0, -side * 0.23],
+        [side * 0.168, 0.165, -0.015],
+        [0.125, 0.275, 0.092],
+        earRot,
+        true,
       );
       face(
         'ear',
-        'e5afa5',
-        [side * 0.217, 0.209, 0.032],
-        [0.109, 0.235, 0.082],
-        [0, 0, -side * 0.23],
+        'efb8af',
+        [side * 0.17, 0.19, 0.026],
+        [0.082, 0.195, 0.064],
+        earRot,
       );
-      const x = side * 0.148;
-      face('ball', '4a4038', [x, 0.028, 0.305], [0.08, 0.069 * blink, 0.035]);
+      // Delicate white inner ear-tuft
+      face(
+        'plume',
+        bib,
+        [side * 0.14, 0.19, 0.048],
+        [0.036, 0.045, 0.028],
+        earRot,
+        true,
+      );
+      // Glossy expressive almond eyes: dark eyeliner, luminous iris, vertical pupil, dual catchlights
+      const x = side * 0.118;
+      const eyeTilt = [0, side * 0.12, side * 0.09];
+      face('ball', '2b231e', [x, 0.026, 0.246], [0.076, 0.062 * blink, 0.03], eyeTilt, false, true);
+      face('ball', irisColor, [x, 0.027, 0.256], [0.066, 0.055 * blink, 0.028], eyeTilt, false, true);
+      face('ball', '141618', [x, 0.027, 0.276], [0.022, 0.05 * blink, 0.016], eyeTilt, false, true);
+      face('ball', 'ffffff', [x - 0.018, 0.046, 0.29], [0.014, 0.014 * blink, 0.008], [0, 0, 0], false, true);
+      face('ball', 'ffffff', [x + 0.014, 0.012, 0.288], [0.006, 0.006 * blink, 0.005], [0, 0, 0], false, true);
+      // Neat white whisker pads
       face(
         'ball',
-        side < 0 ? 'cfa251' : '66acce',
-        [x, 0.03, 0.315],
-        [0.07, 0.061 * blink, 0.033],
+        bib,
+        [side * 0.056, -0.096, 0.278],
+        [0.072, 0.052, 0.058],
+        [0, 0, 0],
+        true,
       );
-      face('ball', '171d22', [x, 0.03, 0.338], [0.031, 0.056 * blink, 0.018]);
-      face(
-        'ball',
-        'ffffff',
-        [x - 0.018, 0.053, 0.355],
-        [0.014, 0.014 * blink, 0.009],
-      );
-      face('ball', bib, [side * 0.079, -0.109, 0.314], [0.104, 0.075, 0.074]);
       for (let i = 0; i < 4; i++)
         face(
           'cyl',
-          'dfdbd1',
-          [side * 0.236, -0.106 - i * 0.017, 0.353],
-          [0.0027, 0.32, 0.0027],
-          [0, 0, side * (1.73 - i * 0.095)],
+          'ece8df',
+          [side * 0.2, -0.094 - i * 0.014, 0.302],
+          [0.0022, 0.28, 0.0022],
+          [0, 0, side * (1.72 - i * 0.09)],
         );
     }
-    face('ball', 'cf8884', [0, -0.069, 0.389], [0.046, 0.029, 0.025]);
+    // Delicate glossy pink nose + subtle mouth line
+    face('ball', 'e39590', [0, -0.064, 0.332], [0.034, 0.023, 0.02], [0, 0, 0], false, true);
+    face('ball', '6b514c', [0, -0.104, 0.312], [0.018, 0.011, 0.011]);
     if (eat)
       face(
         'ball',
         'da9c93',
-        [0, -0.166, 0.373],
-        [0.04, 0.025 + 0.02 * Math.sin(t * 9), 0.023],
+        [0, -0.166, 0.365],
+        [0.036, 0.022 + 0.018 * Math.sin(t * 9), 0.02],
       );
     if (ids.includes('hat_beret'))
       face(
         'ball',
         '9e514d',
-        [0, 0.307, 0.052],
-        [0.32, 0.116, 0.29],
+        [0, 0.26, 0.04],
+        [0.26, 0.098, 0.24],
         [0, 0, 0.23],
       );
     if (ids.includes('outfit_berry')) {
@@ -1126,23 +1286,46 @@ export function createWorld() {
         'plume',
         '9b455e',
         [0, (chest + hip) / 2, 0.015],
-        [0.377, 0.405, 0.54],
+        [0.265, 0.282, 0.49],
         [pitch, 0, 0],
       );
       part(
         'ball',
         'ddb69c',
-        [0, chest + 0.055, front + 0.33],
-        [0.13, 0.072, 0.069],
+        [0, chest + 0.04, front + 0.24],
+        [0.105, 0.06, 0.058],
       );
     }
 
+    // Sleek continuous feline tail curving backward & upward with smooth 3D sway.
+    const wagSpeed =
+      play || leap ? 7.0 : work ? 4.8 : walking ? 4.4 : bath ? 5.6 : 2.6;
+    const wagAmp =
+      play || leap
+        ? 0.52
+        : work
+          ? 0.38
+          : walking
+            ? 0.36
+            : bath
+              ? 0.32
+              : sit
+                ? 0.26
+                : 0.34;
+    const tailPitch =
+      (sit ? -0.32 : bath ? 0.28 : play || leap ? 0.34 : 0.1) +
+      Math.sin(t * wagSpeed * 0.5) * 0.14;
+    const tailYaw =
+      Math.sin(t * wagSpeed) * wagAmp + Math.sin(t * wagSpeed * 0.45) * 0.09;
+    const tailRoll = Math.cos(t * wagSpeed) * wagAmp * 0.38;
     part(
       'brush',
       coat,
-      [0, hip - 0.04, -0.63],
-      [1, 1, 1],
-      [0.93 * (1 - sit), Math.sin(t * 2) * 0.14, 0],
+      [0, hip - 0.02, -0.47],
+      [0.95, 0.95, 0.95],
+      [tailPitch, tailYaw, tailRoll],
+      base,
+      true,
     );
   }
 
@@ -1419,9 +1602,9 @@ export function createWorld() {
             'ball',
             i % 3 ? 'f7f5e5' : 'b9e0e2',
             [
-              b.x + Math.sin(i * 2.4) * 0.48,
+              b.x + Math.sin(i * 2.4) * 0.58,
               0.6 + f * 1.7,
-              b.z + 0.65 + Math.cos(i * 2.4) * 0.28,
+              b.z + 0.65 + Math.cos(i * 2.4) * 0.42,
             ],
             [0.06 + f * 0.035, 0.065, 0.06],
           ),

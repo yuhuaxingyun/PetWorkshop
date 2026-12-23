@@ -616,12 +616,16 @@ test('Cocos renderables receive ready materials before activation and keep uncha
     static Filter = { LINEAR: 1 };
     static WrapMode = { REPEAT: 1 };
     reset(info) {
-      this.area = info.width * info.height;
+      this.width = info.width;
+      this.height = info.height;
     }
     setFilters() {}
+    setMipFilter() {}
     setWrapMode() {}
-    uploadData(data) {
-      assert.equal(data.length, this.area * 4);
+    uploadData(data, level = 0) {
+      const w = Math.max(1, this.width >> level);
+      const h = Math.max(1, this.height >> level);
+      assert.equal(data.length, w * h * 4);
     }
     destroy() {}
   }
@@ -751,6 +755,7 @@ test('Cocos courtyard detail follows every preview and equipment without occupyi
   const {
     dressCourtyard,
     surfacePixels,
+    textureSize,
     meshWithUVs,
   } = require('../.local-test/cocos/presentation/SceneArt.js');
   const world = createWorld();
@@ -806,10 +811,12 @@ test('Cocos courtyard detail follows every preview and equipment without occupyi
     'roof',
     'stone',
     'plaster',
+    'glaze',
     'water',
   ]) {
+    const size = textureSize(kind);
     const pixels = surfacePixels(kind);
-    assert.equal(pixels.length, 64 * 64 * 4);
+    assert.equal(pixels.length, size * size * 4);
     assert.deepEqual(pixels, surfacePixels(kind));
     const values = new Set();
     for (let i = 0; i < pixels.length; i += 4) {

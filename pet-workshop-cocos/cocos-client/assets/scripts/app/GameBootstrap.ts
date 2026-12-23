@@ -125,7 +125,11 @@ export class GameBootstrap extends Component {
         .length();
       return;
     }
-    if (this.multi || this.ui.hit(event.getUILocation())) return;
+    const uiPoint = event.getUILocation();
+    if (this.multi || this.ui.hit(uiPoint)) return;
+    const visibleHeight = view.getVisibleSize().height;
+    if (visibleHeight > 0 && uiPoint.y < Math.max(110, visibleHeight * 0.14))
+      return;
     const point = event.getLocation();
     const id = event.getID();
     if (id === null) return;

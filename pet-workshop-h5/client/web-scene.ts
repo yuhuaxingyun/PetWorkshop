@@ -121,6 +121,7 @@
       varying vec3 vPosition;
       uniform vec3 uColor;
       uniform vec3 uEye;
+      uniform vec3 uSky;
       uniform float uUnlit;
       uniform vec3 uTint;
       uniform float uSurface;
@@ -130,11 +131,16 @@
       uniform float uFloor;
 
       void main() {
-        vec3 normal = normalize(vNormal);
+        vec3 normal = uFloor > 0.5 ? vec3(0.0, 1.0, 0.0) : normalize(vNormal);
         vec3 direction = normalize(vec3(-0.6, 1.0, 0.7));
         float light = max(dot(normal, direction), 0.0);
         float hemisphere = normal.y * 0.13;
-        vec3 base = texture2D(uMap, vUV).rgb * uColor;
+        vec3 mapSample = texture2D(uMap, vUV).rgb;
+        if (uFloor > 0.5) {
+          float seamBlend = smoothstep(10.0, 15.6, length(vPosition.xz));
+          mapSample = mix(mapSample, vec3(0.84, 0.85, 0.82), seamBlend);
+        }
+        vec3 base = mapSample * uColor;
         float shine = 0.0;
         if (uSurface > 2.5 && uSurface < 4.5) {
           vec3 viewDirection = normalize(uEye - vPosition);
@@ -154,8 +160,8 @@
             +texture2D(uShadow,uv+o.yx).r+texture2D(uShadow,uv-o.yx).r;
           lit*=1.0-shade*0.038;
         }
-        float fog = smoothstep(22.0, 48.0, distance(vPosition, uEye));
-        gl_FragColor = vec4(mix(lit, vec3(0.78, 0.9, 0.92), fog), 1.0);
+        float fog = smoothstep(24.0, 56.0, distance(vPosition, uEye));
+        gl_FragColor = vec4(mix(lit, uSky, fog), 1.0);
       }
     `;
 
@@ -182,6 +188,7 @@
       'uNormal',
       'uColor',
       'uEye',
+      'uSky',
       'uUnlit',
       'uTint',
       'uSurface',
@@ -519,16 +526,15 @@
         view,
       );
       const dusk = effectivePlaced().includes('light_dusk');
-      gl.clearColor(
-        dusk ? 0.65 : 0.859,
-        dusk ? 0.65 : 0.87,
-        dusk ? 0.72 : 0.827,
-        1,
-      );
+      const skyColor: [number, number, number] = dusk
+        ? [0.65, 0.65, 0.72]
+        : [0.859, 0.87, 0.827];
+      gl.clearColor(skyColor[0], skyColor[1], skyColor[2], 1);
       gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
       gl.useProgram(program);
       gl.uniformMatrix4fv(loc.uVP, false, vp);
       gl.uniform3fv(loc.uEye, eye);
+      gl.uniform3fv(loc.uSky, skyColor);
       lastMesh = null;
       gl.uniform3fv(loc.uTint, dusk ? [1, 0.88, 0.8] : [1, 1, 1]);
       renderScene(snapshot);
@@ -587,6 +593,9 @@
     canvas.addEventListener('gesturestart', (e: Event) => e.preventDefault());
     canvas.addEventListener('gesturechange', (e: Event) => e.preventDefault());
     canvas.addEventListener('pointerdown', (e: PointerEvent) => {
+      const rect = canvas.getBoundingClientRect();
+      const bottomGuard = Math.max(96, rect.height * 0.14);
+      if (rect.height > 0 && e.clientY > rect.bottom - bottomGuard) return;
       activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
       if (typeof canvas.setPointerCapture === 'function')
         canvas.setPointerCapture(e.pointerId);

@@ -75,17 +75,17 @@ export function dressCourtyard(
   const lawn = add(
     'box',
     sage ? '899479' : '879759',
-    [0, -0.1, 0],
-    [32, 0.2, 32],
+    [0, -0.001, 0],
+    [48, 0.002, 48],
     undefined,
     'lawn',
   );
   lawn.group = 'ground';
   const meadow = add(
     'box',
-    sage ? '828d72' : '7e8d53',
-    [0, -0.119, 0],
-    [180, 0.22, 180],
+    sage ? '899479' : '879759',
+    [0, -0.112, 0],
+    [260, 0.22, 260],
     undefined,
     'grass',
   );
@@ -389,9 +389,13 @@ export function dressCourtyard(
 export function textureSize(kind: string) {
   return ['lawn', 'boards', 'view', 'roomFloor'].includes(kind)
     ? 512
-    : ['walnut', 'weave', 'ikat', 'travertine'].includes(kind)
+    : ['walnut', 'weave', 'ikat', 'travertine', 'fur'].includes(kind)
       ? 256
-      : 64;
+      : ['wood', 'stone', 'roof', 'plaster', 'glaze', 'beech', 'water'].includes(
+            kind,
+          )
+        ? 128
+        : 64;
 }
 
 export function surfacePixels(
@@ -419,6 +423,21 @@ export function surfacePixels(
       d = hash((ix + 1) % cells, (iy + 1) % cells);
     return ((a + (b - a) * sx) * (1 - sy) + (c + (d - c) * sx) * sy) * 2 - 1;
   };
+  const anisoNoise = (x: number, y: number, cx: number, cy: number) => {
+    const px = ((x % size) + size) % size / size * cx,
+      py = ((y % size) + size) % size / size * cy;
+    const ix = Math.floor(px),
+      iy = Math.floor(py);
+    const fx = px - ix,
+      fy = py - iy;
+    const sx = fx * fx * (3 - 2 * fx),
+      sy = fy * fy * (3 - 2 * fy);
+    const a = hash(ix % cx, iy % cy),
+      b = hash((ix + 1) % cx, iy % cy);
+    const c = hash(ix % cx, (iy + 1) % cy),
+      d = hash((ix + 1) % cx, (iy + 1) % cy);
+    return ((a + (b - a) * sx) * (1 - sy) + (c + (d - c) * sx) * sy) * 2 - 1;
+  };
   for (let y = 0; y < size; y++) {
     for (let x = 0; x < size; x++) {
       const u = (x / size) * Math.PI * 2;
@@ -428,39 +447,43 @@ export function surfacePixels(
       let shade = 245 + noise * 7;
       if (kind === 'wood')
         shade =
-          237 +
+          238 +
           7 * Math.sin(u * 13 + noiseAt(x, y, 4) * 1.4 + Math.sin(v) * 0.53) +
-          noise * 6 +
-          grain * 4;
+          noise * 5 +
+          grain * 2;
       if (kind === 'linen')
-        shade = 242 + ((x % 4 < 2 ? -1 : 1) + (y % 4 < 2 ? -1 : 1)) * 4;
-      if (kind === 'grass' || kind === 'leaves')
-        shade = 237 + noiseAt(x, y, 4) * 12 + grain * 4;
-      if (kind === 'roof') shade = 238 + Math.sin(v * 3) * 7 + noise * 7;
-      if (kind === 'stone' || kind === 'plaster')
-        shade = 242 + noise * 7 + grain * 4;
+        shade = 243 + ((x % 4 < 2 ? -1 : 1) + (y % 4 < 2 ? -1 : 1)) * 3.5;
+      if (kind === 'leaves') shade = 237 + noiseAt(x, y, 4) * 12 + grain * 3;
+      if (kind === 'grass') shade = 216 + noiseAt(x, y, 6) * 4 + grain * 2.5;
+      if (kind === 'roof') shade = 240 + Math.sin(v * 3) * 6 + noise * 5;
+      if (kind === 'stone') shade = 241 + noise * 6 + grain * 2.5;
+      if (kind === 'plaster') shade = 245 + noise * 4 + grain * 1.5;
+      if (kind === 'glaze') shade = 250 + noise * 2.5 + grain * 1.2;
       if (kind === 'water') {
-        const reflection = noiseAt(x, y, 3) * 12;
+        const reflection = noiseAt(x, y, 3) * 10;
         shade =
-          241 + reflection + 3 * Math.sin(v * 6 + noise * 2 + Math.sin(u));
+          242 + reflection + 3 * Math.sin(v * 6 + noise * 2 + Math.sin(u));
       }
 
       let red = 0,
         blue = 0;
       if (kind === 'lawn') {
-        const px = (x / size - 0.5) * 32,
-          pz = (y / size - 0.5) * 32;
+        const px = (x / size - 0.5) * 48,
+          pz = (y / size - 0.5) * 48;
+        const radial = Math.hypot(px, pz);
+        const edgeBlend = Math.max(0, Math.min(1, (radial - 10) / 12));
+        const smoothEdge = edgeBlend * edgeBlend * (3 - 2 * edgeBlend);
         const patch = noiseAt(x, y, 14) * 21 + noiseAt(x, y, 55) * 12;
-        shade = 222 + patch + grain * 9;
-        red = -patch * 0.45;
-        blue = patch * 0.32;
+        const innerShade = 222 + patch + grain * 9;
+        const outerShade = 216 + grain * 3;
+        shade = innerShade * (1 - smoothEdge) + outerShade * smoothEdge;
+        red = -patch * 0.45 * (1 - smoothEdge);
+        blue = patch * 0.32 * (1 - smoothEdge);
         // Diffuse contact darkening stays local to fixed garden features.
         for (const [cx, cz, rx, rz] of gardenContacts) {
           const radius = ((px - cx) / rx) ** 2 + ((pz - cz) / rz) ** 2;
           if (radius < 1) shade -= 68 * (1 - radius) ** 2;
         }
-        const edge = Math.max(Math.abs(px), Math.abs(pz));
-        if (edge > 6) shade -= Math.min(18, (edge - 6) * 8);
       }
       if (kind === 'boards' || kind === 'roomFloor') {
         const plank = Math.floor(x / 16);
@@ -479,7 +502,24 @@ export function surfacePixels(
         blue = (timber - 0.5) * 14;
         shade -= Math.max(0, 1 - Math.min(x, y) / 17) * 55;
       }
-      if (kind === 'fur') shade = 247 + grain * 5 + noiseAt(x, y, 22) * 4;
+      if (kind === 'fur') {
+        const flow =
+          anisoNoise(x, y, 6, 4) * 5 + anisoNoise(x, y, 12, 6) * 2;
+        const wx = x + flow;
+        const clump = anisoNoise(x, y, 8, 5);
+        const tuft = anisoNoise(wx, y, 20, 8);
+        const strand = anisoNoise(wx, y, 48, 10);
+        const micro = anisoNoise(wx, y, 84, 16);
+        shade =
+          245 +
+          clump * 4.5 +
+          tuft * 3.5 +
+          strand * 4.5 +
+          micro * 2 +
+          grain * 0.8;
+        red = -clump * 1.0;
+        blue = clump * 1.4 + strand * 1.0;
+      }
       if (kind === 'glass') {
         const canopy = noiseAt(x, y, 7) + noiseAt(x, y, 24) * 0.36;
         shade =
@@ -613,23 +653,26 @@ export function fitBath(source: ArtPiece[], make: MakePiece) {
   const pieces = source.filter((p) => p.group !== 'bath');
   const x = body.m[12],
     z = body.m[14];
+  const sx = 1.22,
+    sy = 1.15,
+    sz = 1.55;
   for (const [shape, c] of [
     ['enamel', 'fffaf0'],
     ['water', '85cbd7'],
     ['tap', 'ce9e55'],
   ]) {
-    const part = make(shape, c, [x, 0, z], [1, 1, 1]);
+    const part = make(shape, c, [x, 0, z], [sx, sy, sz]);
     part.texture = shape === 'water' ? 'water' : 'plaster';
     part.surface = shape === 'tap' ? 4 : 3;
     pieces.push(part);
   }
-  for (const dx of [-0.29, 0.29])
-    for (const dz of [-0.18, 0.18]) {
+  for (const dx of [-0.29 * sx, 0.29 * sx])
+    for (const dz of [-0.18 * sz, 0.18 * sz]) {
       const foot = make(
         'ball',
         'a67842',
-        [x + dx, 0.068, z + dz],
-        [0.071, 0.077, 0.065],
+        [x + dx, 0.068 * sy, z + dz],
+        [0.071 * sx, 0.077 * sy, 0.065 * sz],
       );
       foot.surface = 4;
       pieces.push(foot);
@@ -642,7 +685,7 @@ const floorContacts = [
   [-3.25, 1.05, 0.54, 1.72],
   [-2.15, -1.25, 1.39, 0.73],
   [2.66, -0.64, 0.87, 1.65],
-  [-2.28, 2.57, 1, 0.85],
+  [-2.28, 2.57, 1.22, 1.32],
   [0.72, 1.81, 1, 0.51],
 ];
 const gardenContacts = [
@@ -653,7 +696,7 @@ const gardenContacts = [
   [2.2, -3, 2.65, 2.42],
   [-3.3, 1.5, 1.87, 1.49],
   [-1.7, -1.6, 1.86, 0.95],
-  [2.65, 2.5, 0.92, 0.69],
+  [2.65, 2.5, 1.12, 1.07],
 ];
 
 // Resolve finishes after equipment recoloring, keeping every original item ID.

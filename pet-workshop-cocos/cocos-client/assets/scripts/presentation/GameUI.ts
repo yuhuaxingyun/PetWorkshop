@@ -14,7 +14,10 @@ import {
   Layers,
   native,
   Node,
+  Sprite,
+  SpriteFrame,
   sys,
+  Texture2D,
   UITransform,
   Vec2,
   VerticalTextAlignment,
@@ -72,6 +75,8 @@ export class GameUI {
   private password = '';
   private name = '';
   private activeEditBoxes: EditBox[] = [];
+  private skyFrames = new Map<boolean, SpriteFrame>();
+  private skyTextures = new Map<boolean, Texture2D>();
   private nativeFieldSpecs: NativeFieldSpec[] = [];
   private nativeHandlers = new Map<string, NativeFieldHandler>();
   private panelRoot: Node | null = null;
@@ -243,6 +248,62 @@ export class GameUI {
       this.regions.push({ x, y, w, h });
     }
     return node;
+  }
+  private skySpriteFrame(dusk: boolean): SpriteFrame {
+    let frame = this.skyFrames.get(dusk);
+    if (frame) return frame;
+    const texW = 2;
+    const texH = 256;
+    const pixels = new Uint8Array(texW * texH * 4);
+    for (let y = 0; y < texH; y++) {
+      const t = y / (texH - 1);
+      const s = 1 - t;
+      const smooth = s * s * (3 - 2 * s);
+      const alpha = Math.round((dusk ? 240 : 248) * smooth);
+      const r = dusk
+        ? Math.round(176 + (232 - 176) * t)
+        : Math.round(230 + (198 - 230) * t);
+      const gr = dusk
+        ? Math.round(186 + (196 - 186) * t)
+        : Math.round(248 + (234 - 248) * t);
+      const b = dusk
+        ? Math.round(214 + (178 - 214) * t)
+        : Math.round(255 + (248 - 255) * t);
+      for (let x = 0; x < texW; x++) {
+        const idx = (y * texW + x) * 4;
+        pixels[idx] = r;
+        pixels[idx + 1] = gr;
+        pixels[idx + 2] = b;
+        pixels[idx + 3] = alpha;
+      }
+    }
+    const texture = new Texture2D();
+    texture.reset({
+      width: texW,
+      height: texH,
+      format: Texture2D.PixelFormat.RGBA8888,
+      mipmapLevel: 1,
+    });
+    texture.setFilters(Texture2D.Filter.LINEAR, Texture2D.Filter.LINEAR);
+    texture.setWrapMode(
+      Texture2D.WrapMode.CLAMP_TO_EDGE,
+      Texture2D.WrapMode.CLAMP_TO_EDGE,
+    );
+    texture.uploadData(pixels);
+    frame = new SpriteFrame();
+    frame.texture = texture;
+    this.skyTextures.set(dusk, texture);
+    this.skyFrames.set(dusk, frame);
+    return frame;
+  }
+  private drawSkyBackdrop(w: number, h: number, dusk: boolean): void {
+    const skyH = Math.round(h * 0.36);
+    const node = this.widget('Sky', 0, 0, w, skyH);
+    const sprite = node.addComponent(Sprite);
+    sprite.sizeMode = Sprite.SizeMode.CUSTOM;
+    sprite.type = Sprite.Type.SIMPLE;
+    sprite.spriteFrame = this.skySpriteFrame(dusk);
+    node.getComponent(UITransform)!.setContentSize(w, skyH);
   }
   private text(
     value: string,
@@ -553,6 +614,10 @@ export class GameUI {
     );
     const footer = h - Math.max(16, area.y + 8) - 106;
     const s = this.repository.state;
+    if (this.world.zone === 'yard') {
+      const dusk = this.world.runtime.effectivePlaced().includes('light_dusk');
+      this.drawSkyBackdrop(w, h, dusk);
+    }
     this.box(12, top, w - 24, 94, true);
     this.text(
       s.name + (this.world.zone === 'inside' ? '的温暖小屋' : '的面包庭院'),
@@ -1025,6 +1090,10 @@ export class GameUI {
     if (this.useNativeInlineInput()) {
       native.bridge.sendToNative('inlineInput:clear', '');
     }
+    for (const frame of this.skyFrames.values()) frame.destroy();
+    for (const texture of this.skyTextures.values()) texture.destroy();
+    this.skyFrames.clear();
+    this.skyTextures.clear();
     this.root.destroy();
   }
 }
