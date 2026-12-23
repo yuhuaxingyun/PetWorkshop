@@ -30,6 +30,7 @@ import android.content.res.Configuration;
 
 import com.cocos.service.SDKWrapper;
 import com.cocos.lib.CocosActivity;
+import com.cocos.lib.JsbBridge;
 
 public class AppActivity extends CocosActivity {
 
@@ -38,7 +39,9 @@ public class AppActivity extends CocosActivity {
         super.onCreate(savedInstanceState);
         // DO OTHER INITIALIZATION BELOW
         SDKWrapper.shared().init(this);
-
+        InlineInputManager.shared().attach(this);
+        JsbBridge.setCallback((arg0, arg1) ->
+                InlineInputManager.shared().handleBridgeCommand(arg0, arg1));
     }
 
     @Override
@@ -55,6 +58,7 @@ public class AppActivity extends CocosActivity {
 
     @Override
     protected void onDestroy() {
+        InlineInputManager.shared().clear();
         super.onDestroy();
         // Workaround in https://stackoverflow.com/questions/16283079/re-launch-of-activity-on-home-button-but-only-the-first-time/16447508
         if (!isTaskRoot()) {

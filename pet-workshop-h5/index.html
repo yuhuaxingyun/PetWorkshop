@@ -777,6 +777,7 @@
         padding: 28px;
         max-width: 380px;
         width: calc(100% - 36px);
+        max-height: calc(100vh - 32px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
         max-height: calc(100svh - 32px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
         margin: auto;
         overflow-y: auto;
@@ -1135,6 +1136,7 @@
       .layout {
         display: block;
         max-width: 480px;
+        min-height: 100vh;
         min-height: 100svh;
         background: #fff9e9;
         box-shadow: 0 0 90px #466c4925;
@@ -1186,6 +1188,7 @@
         font-size: 10px;
       }
       .view {
+        min-height: 100vh;
         min-height: 100svh;
       }
       .scene-card {
@@ -1194,6 +1197,7 @@
         background: #b9de9a;
         overflow: hidden;
         isolation: isolate;
+        min-height: 100vh;
         min-height: 100svh;
       }
       .bakery {
@@ -1803,9 +1807,11 @@
           max-width: 480px;
         }
         .scene-card {
+          min-height: max(100vh, 690px);
           min-height: max(100svh, 690px);
         }
         .bakery {
+          height: max(100vh, 690px);
           height: max(100svh, 690px);
           width: 100%;
           aspect-ratio: auto;

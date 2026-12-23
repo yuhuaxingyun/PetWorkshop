@@ -131,7 +131,7 @@ export class GameUI {
   private useNativeInlineInput(): boolean {
     return (
       sys.isNative &&
-      sys.os === sys.OS.IOS &&
+      (sys.os === sys.OS.IOS || sys.os === sys.OS.ANDROID) &&
       typeof native !== 'undefined' &&
       !!native?.bridge
     );
